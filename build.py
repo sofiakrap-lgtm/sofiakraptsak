@@ -10,6 +10,8 @@ esc = html.escape
 NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('ai-photo', 'AI photo'),
        ('ai-video', 'AI video'), ('campaigns-map', 'Campaigns map'), ('photographing', 'Photographing')]
 
+STICK = {'fintage': (784, 201, 560, 0), 'resella': (1080, 146, 97, 6), 'ai-photo': (895, 130, 334, 0), 'ai-video': (895, 82, 334, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
+
 PAGES = {
     'fintage': dict(title='Founder, 2020 to 2024', label='Young Company of the Year 2021', sticker='fintage',
         sw=560, top=40, p=[
@@ -122,7 +124,8 @@ def page(key, d):
     s = ''
     if d.get('sticker'):
         p, w, h = A['stickers'][d['sticker']]
-        s = f'<img class="sticker" src="img/{p}" width="{w}" height="{h}" alt="" style="width:{d["sw"]}px;margin-top:{d["top"]}px">'
+        x, y, sw, rot = STICK[key]
+        s = f'<img class="sticker" src="img/{p}" width="{w}" height="{h}" alt="" style="--x:{x}px;--y:{y}px;--w:{sw}px;--r:{rot}deg">'
     label = f'<span class="label">{esc(d["label"])}</span>' if d.get('label') else ''
     btn = ''
     if d.get('button'):
