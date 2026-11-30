@@ -28,11 +28,7 @@
       dragging = false; knife.classList.remove('drag'); toast.classList.remove('hit');
       if (overlap() && !done) {
         done = true;
-        const r = toast.getBoundingClientRect(), h = hero.getBoundingClientRect();
-        const b = document.createElement('div');
-        b.className = 'butter';
-        const k = z(); b.style.cssText = `left:${(r.left - h.left) / k + r.width / k * .3}px;top:${(r.top - h.top) / k + r.height / k * .32}px;width:${r.width / k * .4}px;height:${r.height / k * .26}px`;
-        hero.appendChild(b);
+        // butter image goes here once ready (img/butter.png)
         text.textContent = 'Perfect. Snack time, then have a look around.';
       }
       dx = 0; dy = 0; knife.style.transition = 'translate .4s'; place();
