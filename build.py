@@ -1,0 +1,181 @@
+"""Builds sofiakraptsak.fi from content below. Run: python3 build.py"""
+import json, html, os
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+A = json.load(open(os.path.join(ROOT, 'assets.json')))
+esc = html.escape
+
+NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('ai-photo', 'AI photo'),
+       ('ai-video', 'AI video'), ('campaigns-map', 'Campaigns map'), ('photographing', 'Photographing')]
+
+PAGES = {
+    'fintage': dict(title='Founder, 2020 to 2024', label='Young Company of the Year 2021', sticker='fintage',
+        sw=560, top=40, p=[
+        'My first brand. I started it at 14 and did all the marketing myself.',
+        'I built the audience before the store: my recycling blog grew to 5,000 followers in its first year, so people were already waiting when we launched.',
+        'I designed the logo, the packaging, the online store and the product photos, and ran the socials.',
+        'I planned the opening of our store in Helsinki. Dozens of people queued outside on day one.',
+        'Fintage was named Young Company of the Year 2021. It still runs under new founders, with the logo I designed.'],
+        gallery='fintage', big='Built the audience first, then the store.'),
+    'resella': dict(title='Co-founder and CEO', label='', sticker='resella', sw=130, top=0, p=[
+        'I’m the co-founder and CEO, and I own the brand: visual identity, mascots, website and marketing.',
+        'Before any marketing, we interviewed around 150 flea market owners, sellers and customers. That’s where our messages come from.',
+        'I design the website and the marketing visuals in Figma, from social posts to sales materials.',
+        'The story I tell: at 11 I sold jewellery at a flea market. Now I’m building the checkout for the same flea markets.'],
+        big='Come see it at <a href="https://resella.fi">resella.fi</a>'),
+    'ai-photo': dict(title='AI photo', label='', sticker='ai', sw=340, top=0, p=[
+        'I create AI images for concepts, campaigns and social media.',
+        'I adapt every image to the brand’s own style, so it fits next to real photos.',
+        'It lets me test a campaign idea visually before anything is shot.'],
+        gallery='ai', big='AI is a tool. The taste comes from me.'),
+    'ai-video': dict(title='AI video', label='', sticker='ai', sw=340, top=0, p=[
+        'I make short AI videos for ads, social media and campaign concepts.',
+        'Each clip is styled to fit the brand, next to real photos and footage.',
+        'Short, simple and made to stop the scroll.'],
+        videos=4, big='Moving pictures, made with AI.'),
+    'campaigns-map': dict(title='Nordic Campaign Atlas', label='', sticker='map', sw=280, top=20, p=[
+        'I collect the best Nordic brand campaigns and the people behind them into one map.',
+        'It’s how I study marketing: what worked, why, and who made it.',
+        'It’s open to everyone who loves good marketing.',
+        'Still growing. Send me your favourite campaign.'],
+        button=('Open the map →', 'https://nordic-campaign-atlas.netlify.app/#map-production'),
+        big='Good marketing deserves a map.'),
+    'photographing': dict(title='Film photography', label='', sticker='film', sw=300, top=0, p=[
+        'I’ve shot film for almost ten years, and my film camera is always ready to go.',
+        'I’ve tested different film stocks and know which look fits which mood.',
+        'For a brand, that means event photos and content that feel real, not staged.'],
+        gallery='film', big='Shot on film.'),
+    'contacts': dict(title='Contacts', label='Helsinki', sticker=None, p=[
+        'Looking for someone to help with marketing, content or events?',
+        'Or send me a message on Instagram or LinkedIn.'],
+        button=('info@resella.fi', 'mailto:info@resella.fi'), big='Let’s make something.'),
+}
+
+ABOUT = dict(label=('Aalto → ReSella', 'Instagram'), p=[
+    'Hi! I’m Sofia, 21. I’ve been doing marketing since I was 12, long before I knew that’s what it was called.',
+    'It started with a recycling blog that grew to 5,000 followers in its first year. When I opened my vintage store Fintage at 14, the audience was already there, so I never had to pay for marketing.',
+    'With Fintage I did it all myself: the logo, the online store, the photos, the socials and the launch of our store in Helsinki, where dozens of people queued on opening day. We were named Young Company of the Year 2021.',
+    'Now I run the brand and marketing of my startup ReSella: visual identity, mascots, website and content. I shoot on film, design in Figma and create AI visuals when a campaign needs more.',
+    'What I’ve learned: people don’t follow brands, they follow stories. My job is to find the story and tell it simply.'],
+    big='Want to make something together? Send me a message on Instagram.')
+
+
+def head(title):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="Sofia Kraptsak: marketing, brands, film photography and AI visuals. Some stuff I made.">
+<link rel="icon" href="img/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+'''
+
+
+def topbar(active=None, nav=True):
+    links = ''
+    if nav:
+        links = ''.join(
+            f'<a class="pill{" on" if k == active else ""}" href="{k}.html">{esc(n)}</a>' for k, n in NAV)
+    c = ' on' if active == 'contacts' else ''
+    return f'''<header class="top">
+  <a class="me" href="about.html"><img src="img/profile.jpg" alt="" width="44" height="44"><span>Sofia Kraptsak</span></a>
+  <nav>{links}<a class="pill dark{c}" href="contacts.html">Contacts</a></nav>
+</header>
+'''
+
+
+FOOT = '''<footer class="foot"><span>© 2026 Sofia Kraptsak</span><span>Instagram · LinkedIn</span></footer>
+<script src="main.js"></script>
+</body>
+</html>
+'''
+
+
+def gallery(key):
+    cols = []
+    for col in A[key]:
+        imgs = ''.join(
+            f'<img src="img/{n}" width="{w}" height="{h}" loading="lazy" alt="">' for n, w, h in col)
+        cols.append(f'<div class="col">{imgs}</div>')
+    return f'<section class="gallery">{"".join(cols)}</section>\n'
+
+
+def videos(n):
+    items = ''.join(
+        f'<video src="video/v{i}.mp4" poster="video/v{i}.jpg" muted loop playsinline autoplay preload="metadata"></video>'
+        for i in range(1, n + 1))
+    return f'<section class="videos">{items}</section>\n'
+
+
+def page(key, d):
+    s = ''
+    if d.get('sticker'):
+        p, w, h = A['stickers'][d['sticker']]
+        s = f'<img class="sticker" src="img/{p}" width="{w}" height="{h}" alt="" style="width:{d["sw"]}px;margin-top:{d["top"]}px">'
+    label = f'<span class="label">{esc(d["label"])}</span>' if d.get('label') else ''
+    btn = ''
+    if d.get('button'):
+        t, u = d['button']
+        btn = f'<a class="pill dark big" href="{u}">{esc(t)}</a>'
+    paras = ''.join(f'<p>{esc(x)}</p>' for x in d['p'])
+    body = f'''<main>
+<section class="panel">
+  <div class="txt"><h1>{esc(d["title"])}</h1>{paras}{btn}</div>
+  <div class="side">{label}{s}</div>
+</section>
+'''
+    if d.get('gallery'):
+        body += gallery(d['gallery'])
+    if d.get('videos'):
+        body += videos(d['videos'])
+    body += f'<section class="bigline"><p>{d["big"]}</p></section>\n</main>\n'
+    name = dict(NAV).get(key, 'Contacts')
+    return head(f'{name} · Sofia Kraptsak') + topbar(key) + body + FOOT
+
+
+def about():
+    paras = ''.join(f'<p>{esc(x)}</p>' for x in ABOUT['p'])
+    l1, l2 = ABOUT['label']
+    body = f'''<main>
+<section class="panel rust">
+  <img class="portrait" src="img/profile.jpg" alt="Sofia Kraptsak">
+  <div class="txt"><div class="labels"><span>{esc(l1)}</span><span>{esc(l2)}</span></div>{paras}</div>
+</section>
+<section class="bigline"><p>{esc(ABOUT["big"])}</p></section>
+</main>
+'''
+    return head('About · Sofia Kraptsak') + topbar(None) + body + FOOT
+
+
+def home():
+    pills = ''.join(f'<a class="pill dark" href="{k}.html">{esc(n)}</a>' for k, n in NAV)
+    body = f'''<main class="home">
+<section class="hero">
+  <h1>stuff i made</h1>
+  <div class="row">{pills}</div>
+  <p class="sub" id="toastText">Butter the toast for a snack. Drag the knife onto it.</p>
+  <img class="toast" id="toast" src="img/toast.png" alt="Toast" draggable="false">
+  <img class="knife" id="knife" src="img/knife.png" alt="Butter knife, drag me" draggable="false">
+</section>
+</main>
+'''
+    return head('Sofia Kraptsak') + topbar(None, nav=False) + body + FOOT
+
+
+def build():
+    files = {'index.html': home(), 'about.html': about()}
+    for k, d in PAGES.items():
+        files[f'{k}.html'] = page(k, d)
+    for f, c in files.items():
+        open(os.path.join(ROOT, f), 'w').write(c)
+    print('built', len(files), 'pages')
+
+
+if __name__ == '__main__':
+    build()
