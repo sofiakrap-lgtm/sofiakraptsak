@@ -34,7 +34,11 @@
       dragging = false; knife.classList.remove('drag'); toast.classList.remove('hit');
       if (overlap() && !done) {
         done = true;
-        // butter image goes here once ready (img/butter.png)
+        const k = z(), r = toast.getBoundingClientRect(), h = hero.getBoundingClientRect();
+        const b = new Image(); b.src = 'img/butter.png'; b.alt = ''; b.className = 'butter';
+        const bw = r.width / k * .42;
+        b.style.cssText = `width:${bw}px;left:${(r.left - h.left) / k + r.width / k / 2 - bw / 2}px;top:${(r.top - h.top) / k + r.height / k * .28}px`;
+        hero.appendChild(b);
         text.textContent = 'Perfect. Snack time, then have a look around.';
         fetch(`${API}/hit/${KEY}`).then(r => r.ok ? r.json() : null).then(d => {
           if (d && d.value) text.textContent = `Perfect. You’re toast number ${fmt(d.value)}. Snack time, then have a look around.`;
