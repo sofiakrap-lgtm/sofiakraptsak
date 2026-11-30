@@ -4,6 +4,12 @@
   const text = document.getElementById('toastText');
   if (knife && toast) {
     const hero = knife.parentElement;
+    const API = 'https://abacus.jasoncameron.dev';
+    const KEY = 'sofiakraptsak.fi/toast';
+    const fmt = n => Number(n).toLocaleString('en-US');
+    fetch(`${API}/get/${KEY}`).then(r => r.ok ? r.json() : null).then(d => {
+      if (d && d.value > 0 && !done) text.textContent = `Butter the toast for a snack. It’s so good, ${fmt(d.value)} people have already done it!`;
+    }).catch(() => {});
     let sx = 0, sy = 0, dx = 0, dy = 0, dragging = false, done = false;
     const z = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
 
@@ -30,6 +36,9 @@
         done = true;
         // butter image goes here once ready (img/butter.png)
         text.textContent = 'Perfect. Snack time, then have a look around.';
+        fetch(`${API}/hit/${KEY}`).then(r => r.ok ? r.json() : null).then(d => {
+          if (d && d.value) text.textContent = `Perfect. You’re toast number ${fmt(d.value)}. Snack time, then have a look around.`;
+        }).catch(() => {});
       }
       dx = 0; dy = 0; knife.style.transition = 'translate .4s'; place();
       setTimeout(() => { knife.style.transition = ''; }, 400);
