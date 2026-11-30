@@ -3,6 +3,8 @@ import json, html, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 A = json.load(open(os.path.join(ROOT, 'assets.json')))
+import hashlib
+VER = hashlib.md5((open(os.path.join(ROOT, 'style.css'), 'rb').read() + open(os.path.join(ROOT, 'main.js'), 'rb').read())).hexdigest()[:8]
 esc = html.escape
 
 NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('ai-photo', 'AI photo'),
@@ -72,7 +74,7 @@ def head(title):
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={VER}">
 </head>
 <body>
 '''
@@ -91,8 +93,8 @@ def topbar(active=None, nav=True):
 '''
 
 
-FOOT = '''<footer class="foot"><span>© 2026 Sofia Kraptsak</span><span>Instagram · LinkedIn</span></footer>
-<script src="main.js"></script>
+FOOT = f'''<footer class="foot"><span>© 2026 Sofia Kraptsak</span><span>Instagram · LinkedIn</span></footer>
+<script src="main.js?v={VER}"></script>
 </body>
 </html>
 '''
