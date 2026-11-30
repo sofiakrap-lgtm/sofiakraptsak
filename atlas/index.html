@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordic Campaign Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE editorial and calm
+   IDEA an atlas index where ten found objects stand for ten kinds of connection
+   PICTURE Sofia's cut-out objects: a moving row, then a sun of ten nodes
+   COLOUR white sand, warm white, near-black ink, feature red only for Grand Prix
+   TYPE Inter Tight, tight display; LAYOUT built 1:1 from the Figma frames 04 to 15 */
+:root{--bg:#E7E7DD;--white:#FFFFF7;--ink:#1D1D1B;--muted:#5F5F59;--line:#C9C9BD;--red:#C22A15;color-scheme:light;
+--std:cubic-bezier(.45,0,.55,1);--rev:cubic-bezier(.19,1,.22,1);--pad:63px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:500 16px/1.5 "Inter Tight",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pad{padding-inline:var(--pad)}
+/* type styles from Figma "Atlas/*" */
+.t-display{font-weight:600;font-size:84px;line-height:.95;letter-spacing:-.035em}
+.t-dm{font-weight:600;font-size:52px;line-height:1;letter-spacing:-.03em}
+.t-lead{font-weight:400;font-size:18px;line-height:1.45;letter-spacing:-.005em}
+.t-nav{font-weight:400;font-size:16px;line-height:1.2;letter-spacing:-.005em}
+.t-card{font-weight:600;font-size:14px;line-height:1.2;letter-spacing:-.01em}
+.t-cap{font-weight:400;font-size:13px;line-height:1.3}
+.muted{color:var(--muted)}
+.u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+header.top{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-weight:600;font-size:17px;letter-spacing:-.02em;text-decoration:none}
+nav.main{display:flex;gap:28px}
+nav.main a{text-decoration:none;color:var(--muted)}
+nav.main a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.menu{display:none;width:44px;height:44px;place-items:center;margin-right:-10px}
+.hright{display:flex;align-items:center;gap:28px}
+.lang{display:inline-flex;padding:2px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink)}
+.lang button{height:28px;padding:0 10px;border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.02em;transition:background-color 200ms var(--std),color 200ms var(--std)}
+.lang button.on{background:var(--ink);color:var(--white)}
+.lang button:not(.on):hover{background:var(--white)}
+
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);font-weight:600;font-size:15px;letter-spacing:-.012em;white-space:nowrap;text-decoration:none;transition:background-color 200ms var(--std),color 200ms var(--std)}
+.pill.chip{font-size:14px}
+.pill.l{height:40px;padding:0 18px;font-size:16px}
+.pill.on{background:var(--ink);color:var(--white);box-shadow:none}
+.pill:not(.on):hover{background:var(--white)}
+.pill .sub{font-weight:500;font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;font-size:16px;letter-spacing:-.012em;padding:0 26px;white-space:nowrap;transition:background-color 200ms var(--std)}
+.btn:hover{background:#3a3a37}
+.view{display:none}.view.on{display:block}
+
+/* 04 HOME */
+#v-home.on{display:flex;flex-direction:column;align-items:center;min-height:calc(100vh - 76px);padding-top:97px}
+#v-home h1.t-display{font-size:64px;line-height:63px}
+#v-home h1{margin:0;text-align:center}
+.caret{display:inline-block;width:.055em;height:.78em;background:var(--ink);margin-left:.04em;vertical-align:-.04em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#lead{width:572px;max-width:100%;text-align:center;margin:12px 0 0;font-size:16px;line-height:1.45}
+.fade{opacity:0;transform:translateY(8px);transition:opacity 450ms var(--rev),transform 450ms var(--rev)}
+.fade.in{opacity:1;transform:none}
+.search{position:relative;width:700px;max-width:100%;margin-top:28px}
+.field{display:flex;align-items:center;gap:12px;height:56px;border-radius:999px;background:var(--white);padding:2px 2px 2px 20px}
+.field input{flex:1;border:0;background:transparent;font:400 18px/1 "Inter Tight",sans-serif;letter-spacing:-.005em;color:var(--ink);height:100%;outline:none}
+.field input::placeholder{color:var(--muted)}
+.field input::-webkit-search-cancel-button{display:none}
+.field:focus-within{box-shadow:0 0 0 2px var(--ink)}
+.field .btn{height:52px}
+.results{position:absolute;top:62px;left:0;right:0;background:var(--white);border-radius:10px;padding:8px;z-index:20;display:none;max-height:420px;overflow:auto;text-align:left}
+.results.on{display:block}
+.results .gh{margin:10px 12px 4px;font-size:13px;font-weight:400;color:var(--muted)}
+.results [role=option]{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:5px;cursor:pointer}
+.results [role=option] span:last-child{color:var(--muted);font-weight:400;font-size:13px;white-space:nowrap}
+.results [aria-selected=true],.results [role=option]:hover{background:var(--bg)}
+.results .none{padding:12px;color:var(--muted);font-weight:400}
+.seg{display:inline-flex;padding:2px;border-radius:999px;background:var(--white);margin-top:20px}
+.seg button{height:40px;padding:0 18px;border-radius:999px;font-weight:600;letter-spacing:-.012em;transition:background-color 200ms var(--std),color 200ms var(--std)}
+.seg button.on{background:var(--ink);color:var(--white)}
+.seg button:not(.on):hover{background:var(--bg)}
+.marquee{width:100vw;overflow:hidden;padding:42px 0 40px}
+.track{display:flex;align-items:center;gap:36px;width:max-content;animation:slide 60s linear infinite}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.obj{display:block;flex:none}.obj img{display:block;height:100%;width:auto;transition:transform 300ms var(--std)}
+.obj:hover img{transform:scale(1.06)}
+
+/* 06 SUN */
+#v-sun .bar{padding-top:10px}
+.stagewrap{position:relative}
+#v-sun .bar{position:relative;z-index:2}
+.stage{position:absolute;left:50%;top:0;width:1440px;height:820px;transform-origin:top center;pointer-events:none}
+.stage .lab,.stage .pic{pointer-events:auto}
+.stage svg{position:absolute;inset:0;width:1440px;height:820px;pointer-events:none}
+.stage line{stroke:var(--ink);stroke-width:1}
+.centre{position:absolute;left:720px;top:410px;transform:translate(-50%,-50%);margin:0;text-align:center;white-space:nowrap}
+.lab{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap;gap:2px}
+.lab:hover .t-card{text-decoration:underline;text-underline-offset:3px}
+.pic{position:absolute;transform:translate(-50%,-50%)}
+.pic img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 300ms var(--std)}
+.pic:hover img{transform:scale(1.06)}
+.ngrid{display:none}
+
+/* 07 MAP */
+.mapbar{display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:16px}
+.crumb button{color:var(--muted)}
+.crumb b{font-weight:600}
+.maphead{display:flex;gap:25px;align-items:flex-start;margin-top:38px}
+.maphead img{width:84px;height:110px;object-fit:contain;display:block}
+.maphead h2{margin:24px 0 0}
+.maphead p{margin:8px 0 0}
+.groupby{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px;height:52px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;border-radius:50%}
+.tree{position:relative;margin-top:24px;padding-bottom:60px}
+.tree svg{display:block;overflow:visible}
+.tree text{font-family:"Inter Tight",Arial,sans-serif}
+.tree .lk{fill:none;stroke:var(--line);stroke-width:1}
+.tree .lk.hot{stroke:var(--ink);stroke-width:1.6}
+.tree .g,.tree .leaf,.tree .s{cursor:pointer;outline:none}
+.tree .s:hover .sl,.tree .s:focus-visible .sl{text-decoration:underline}
+.tree .s:focus-visible .hit{stroke:var(--ink);stroke-width:2}
+.tree .g:hover .gl,.tree .g:focus-visible .gl{text-decoration:underline}
+.tree .leaf:hover .cn,.tree .leaf:focus-visible .cn{text-decoration:underline}
+.tree .leaf:focus-visible .hit,.tree .g:focus-visible .hit{stroke:var(--ink);stroke-width:2}
+.acc{display:none}
+
+/* 08 SHEET */
+.scrim{position:fixed;inset:0;background:rgb(29 29 27/.28);opacity:0;pointer-events:none;transition:opacity 300ms var(--std);z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(1000px,100vw);background:var(--bg);z-index:41;transform:translateX(102%);transition:transform 450ms var(--rev);overflow:auto;padding:0 48px 60px}
+.sheet.on{transform:none}
+.sheet .x{position:sticky;top:22px;float:right;width:40px;height:40px;border-radius:999px;background:var(--white);display:grid;place-items:center;z-index:2;margin-top:22px}
+.sheet .meta{margin:40px 0 0}
+.sheet .tr{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-top:8px}
+.sheet h2{margin:0;max-width:18ch}
+.sheet .pts{text-align:right;flex:none}.sheet .pts div:first-child{font-variant-numeric:tabular-nums}
+.sheet .desc{width:620px;max-width:100%;margin:14px 0 0}
+.sheet .sum{width:620px;max-width:100%;margin:14px 0 0}.sheet .sum p{margin:0 0 14px}.sheet .sum p:last-child{margin-bottom:0}.sheet .sum p+p{font-size:16px;line-height:1.55;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px}
+.cols{position:relative;display:grid;grid-template-columns:360px 1fr;column-gap:176px;margin-top:52px}
+.cols svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cols svg path{fill:none;stroke:var(--ink);stroke-width:1}
+.colh{margin-bottom:10px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;height:46px;border-top:1px solid var(--line)}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;border-top:1px solid var(--line);width:100%;padding:8px 0}
+.rrow .nm{display:block}.rrow .r{text-align:right}
+.rrow:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.lrow:first-of-type,.rrow:first-of-type{border-top-color:var(--ink)}
+.list{border-bottom:1px solid var(--line)}
+.empty{border-top:1px solid var(--ink);padding:12px 0}
+.block{margin-top:64px}
+.block .rule{border-top:1px solid var(--ink);margin-top:10px;padding-top:16px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:22px}
+.block .rule b{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.src{margin-top:48px;width:620px;max-width:100%}
+.nmb{text-align:left}.nmb:hover,.nmb:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.block .rule .t-cap{display:block}
+.lkw{white-space:nowrap}
+.meta .u{color:inherit}
+.tree .gl[data-p]{cursor:pointer}
+.acc .prow{display:flex;justify-content:space-between;width:100%;padding:12px 0 12px 14px;border-top:1px solid var(--line);font-weight:600}
+.kchips{display:flex;gap:6px;margin-top:8px}
+
+/* 09 BRANDS / 10 TABLE / 11 ABOUT */
+.bar{display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:16px}
+.ptitle{margin:46px 0 0}
+.bchips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 80px}
+.ctry{display:flex;gap:6px;margin-top:28px}
+.tbl{width:100%;border-collapse:collapse;margin:40px 0 20px;table-layout:fixed}
+.tbl th{text-align:left;font-weight:400;font-size:13px;color:var(--muted);height:28px;vertical-align:top;border-bottom:1px solid var(--ink);padding:0 12px 0 0}
+.tbl th button{color:var(--muted)}.tbl th button.on{color:var(--ink)}
+.tbl td{height:46px;border-bottom:1px solid var(--line);font-size:15px;font-weight:500;padding:0 12px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl .num{text-align:right;padding-right:0;font-weight:600;font-variant-numeric:tabular-nums}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover,.tbl tbody tr:focus-visible{background:var(--white);outline:none}
+.prose{width:680px;max-width:100%;padding-bottom:80px}
+.prose p{font-weight:400;font-size:17px;line-height:1.45;margin:0 0 16px}
+.prose h3{font-weight:600;font-size:24px;letter-spacing:-.01em;margin:36px 0 10px;line-height:1.2}
+#v-about h2{margin:34px 0 46px}
+
+/* MOBILE frames 12 to 15 */
+@media(max-width:820px){
+ :root{--pad:20px}
+ header.top{height:68px}.logo{font-size:16px}
+ nav.main{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:8px 20px 16px;z-index:30;border-bottom:1px solid var(--line)}
+ nav.main.open{display:flex}nav.main a{padding:12px 0;font-size:18px}
+ .menu{display:grid}
+ .t-display{font-size:42px}.t-dm{font-size:40px}.t-lead{font-size:16px}
+ #v-home.on{padding-top:28px}#v-home h1.t-display{font-size:42px;line-height:.95}
+ .hright{gap:12px}
+ #v-home h1{max-width:350px}
+ #lead{margin-top:16px;width:330px}
+ .search{margin-top:24px}.field{height:52px;padding-left:18px}.field input{font-size:16px}.field .btn{height:48px;padding:0 20px;font-size:15px}
+ .seg{margin-top:14px}.seg button{height:38px;padding:0 16px;font-size:15px}
+ .marquee{padding:40px 0 28px}.obj{transform:scale(.62);margin:0 -22px}
+ #v-sun .stagewrap{display:none}
+ .ngrid{display:grid;grid-template-columns:1fr 1fr;gap:28px 10px;padding:24px 0 48px}
+ .ngrid button{display:flex;flex-direction:column;align-items:center;text-align:center}
+ .ngrid img{height:96px;width:auto;margin-bottom:16px}.ngrid img.wide{height:56px;margin:20px 0 36px}
+ .ngrid .t-card{font-size:15px}
+ #sunh-m{margin:28px 0 0}
+ .maphead{gap:16px;margin-top:20px;align-items:center}.maphead img{width:64px;height:84px}.maphead h2{margin:0}.maphead p{font-size:14px;margin-top:4px}
+ .groupby .pill{flex:none}.mapbar>div:last-child{display:none!important}
+ .groupby{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;margin-top:18px}
+ .legend{height:auto;padding:10px 0;margin-top:14px;border-bottom:0}.legend .opt{display:none}
+ .tree{display:none}.acc{display:block}
+ .acc details{border-top:1px solid var(--line)}.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc details.sd>summary .t-card{font-weight:700}
+.acc details.sd>.sub{padding-left:14px}
+.acc details.sd>.sub>details:last-child{border-bottom:0}
+ .acc summary{display:flex;align-items:center;height:52px;cursor:pointer;list-style:none;gap:10px}
+ .acc summary::-webkit-details-marker{display:none}
+ .acc summary .t-card{font-size:16px;flex:1}
+ .acc summary svg{transition:transform 200ms var(--std)}.acc details[open]>summary svg{transform:rotate(180deg)}
+ .acc .row{display:grid;grid-template-columns:24px 1fr auto;gap:4px 10px;align-items:start;width:100%;padding:12px 0 12px 14px;border-top:1px solid var(--line)}
+ .acc .row .d{margin-top:6px;justify-self:center;border-radius:50%}
+ .acc .row .nm{font-size:15px;line-height:1.35}.acc .row .t-card{font-size:15px}
+ .sheet{padding:0 20px 48px}.sheet .x{top:16px;margin-top:16px}
+ .sheet .meta{margin-top:30px;font-size:14px}
+ .sheet .tr{flex-direction:column;gap:0}.sheet h2{font-size:38px}
+ .sheet .pts{display:flex;align-items:baseline;gap:8px;text-align:left;margin-top:6px}.sheet .pts div:first-child{font-size:32px}
+ .links{flex-direction:column;gap:8px;margin-top:20px}
+ .cols{grid-template-columns:1fr;row-gap:44px;margin-top:40px}.cols svg{display:none}
+ .lrow{height:44px}.rrow{flex-direction:column;align-items:flex-start;gap:2px}.rrow .r{text-align:left}
+ .block{margin-top:44px}.block .rule{grid-template-columns:1fr}
+ .ptitle{margin-top:28px}.bchips .pill.l{height:36px;padding:0 14px;font-size:15px}
+ .ctry,.kchips{flex-wrap:wrap}
+ .tbl{margin-top:20px}.tbl thead,.tbl colgroup{display:none}.tbl,.tbl tbody{display:block;width:100%}
+ .tbl tr{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+ .tbl td{display:block;height:auto;border:0;padding:0;white-space:normal;overflow:visible;font-size:14px;color:var(--muted);line-height:1.4}
+ .tbl td:nth-child(2){order:1;flex:0 0 calc(100% - 44px);font-size:17px;font-weight:600;color:var(--ink);line-height:1.25;padding-right:12px}
+ .tbl td:nth-child(7){order:2;flex:0 0 44px;text-align:right;font-size:17px;font-weight:600;color:var(--ink)}
+ .tbl td:nth-child(1),.tbl td:nth-child(4),.tbl td:nth-child(5){margin-top:4px}
+ .tbl td:nth-child(1){order:4}
+ .tbl td:nth-child(4){order:6}.tbl td:nth-child(5){order:5}
+ .tbl td:nth-child(1)::after,.tbl td:nth-child(5)::after{content:"\00a0\00b7\00a0"}
+ .tbl td:nth-child(6){order:7;flex-basis:100%;margin-top:2px;color:var(--ink)}
+ .tbl td:nth-child(3){order:8;flex-basis:100%;font-size:13px}
+ .tbl td:nth-child(3):empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="sr" href="#main" data-t="skip">Skip to content</a>
+<header class="top pad">
+  <a class="logo" href="#home">Nordic Campaign Atlas</a>
+  <div class="hright">
+    <nav class="main t-nav" id="nav" aria-label="Main">
+      <a href="#home" data-nav="home" data-t="nav.map">Map</a>
+      <a href="#campaigns" data-nav="campaigns" data-t="nav.campaigns">Campaigns</a>
+      <a href="#map-person" data-nav="person" data-t="nav.people">People</a>
+      <a href="#about" data-nav="about" data-t="nav.about">About</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Kieli"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="fi" lang="fi" aria-label="Suomi">FI</button></div>
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8H21M3 16H21" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<section id="v-home" class="view pad" aria-labelledby="h1">
+  <h1 class="t-display" id="h1"><span id="typed"></span><span class="caret" aria-hidden="true"></span><span class="sr" id="h1sr"></span></h1>
+  <p class="t-lead muted fade" id="lead" data-t="lead"></p>
+  <div class="search fade" id="searchbox">
+    <form class="field" role="search" id="sform">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M13 13L18 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+      <label class="sr" for="q" data-t="search.label">Search the Atlas</label>
+      <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res" aria-autocomplete="list">
+      <button class="btn" type="submit" data-t="search.btn">Search</button>
+    </form>
+    <div class="results" id="res" role="listbox"></div>
+  </div>
+  <div class="seg fade" id="modes" role="group">
+    <button type="button" id="m-brand" data-t="mode.brand">Start from a brand</button>
+    <button type="button" class="on" id="m-node" data-t="mode.node">Explore by node</button>
+  </div>
+  <div class="marquee fade" id="marquee" role="group"><div class="track" id="track"></div></div>
+</section>
+
+<section id="v-sun" class="view" aria-labelledby="sunh">
+  <div class="bar pad"><a class="pill" href="#home" data-t="back">Back to search</a></div>
+  <div class="stagewrap" id="sw"><div class="stage" id="stage"><svg id="rays" aria-hidden="true"></svg><h2 class="t-dm centre" id="sunh"></h2></div></div>
+  <div class="pad ngrid-wrap"><h2 class="t-dm sr" id="sunh-m"></h2><div class="ngrid" id="ngrid"></div></div>
+</section>
+
+<section id="v-map" class="view pad" aria-labelledby="maph"></section>
+<section id="v-brands" class="view pad" aria-labelledby="brandh"></section>
+<section id="v-campaigns" class="view pad" aria-labelledby="camph"></section>
+<section id="v-about" class="view pad" aria-labelledby="abouth"></section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ch" tabindex="-1"></aside>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script src="data.js"></script>
+<script src="data-fi.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data-sum1.js"></script>
+<script src="data-sum2.js"></script>
+<script src="data-sum3.js"></script>
+<script src="data-sum4.js"></script>
+<script src="data5.js"></script>
+<script src="data6.js"></script>
+<script src="data6-sum.js"></script>
+<script src="data7.js"></script>
+<script src="data7-sum.js"></script>
+<script src="data8.js"></script>
+<script src="data9.js"></script>
+<script src="data10.js"></script>
+<script src="data11.js"></script>
+<script src="data12.js"></script>
+<script src="data13.js"></script>
+<script src="data14.js"></script>
+<script src="data15.js"></script>
+<script src="data16.js"></script>
+<script src="data17.js"></script>
+<script src="data18.js"></script>
+<script src="data19.js"></script>
+<script src="data20.js"></script>
+<script src="data21.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fold=s=>String(s).toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').replace(/å/g,'a').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const slug=s=>fold(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=()=>innerWidth<=820;
+
+/* LANGUAGE */
+let L='en';try{L=localStorage.getItem('atlas-lang')||''}catch(e){}
+if(L!=='en'&&L!=='fi')L=/^fi\b/i.test(navigator.language||'')?'fi':'en';
+const I={
+en:{skip:'Skip to content','nav.map':'Map','nav.campaigns':'Campaigns','nav.people':'People','nav.about':'About',
+ t1:'Who made Nordic advertising,',t2:'and with whom.',
+ lead:'A map of Nordic campaigns, collaborations and cultural moments, and the people behind them. Sweden, Norway, Finland and Denmark, 2000 to 2026.',
+ 'search.label':'Search the Atlas','search.ph':'Search campaigns, brands, agencies or people','search.phm':'Search the Atlas','search.btn':'Search','search.res':'Search results',
+ 'search.none':q=>`No matches for "${q}". Try a brand, agency or person, or check the spelling.`,
+ 'mode.brand':'Start from a brand','mode.node':'Explore by node','modes':'How to start','marquee':'The ten kinds of node. Pick one to open the map from there.',
+ back:'Back to search',choose:'Choose where<br>to start.',
+ g_c:'Campaigns',g_b:'Brands',g_pb:'Partner brands',g_a:'Agencies',g_p:'People',g_pr:'Production companies',g_t:'Talent',
+ ncamp:n=>n+(n===1?' campaign':' campaigns'),
+ nordics:'Nordics',expand:'Expand all',collapse:'Collapse all',rf:{lead:'Founders and CEOs',cd:'Creative directors',copy:'Copy and art',design:'Design and art',film:'Film, photo, sound',mkt:'Marketing and clients',other:'Other roles'},astable:'View as table',groupby:'Group by',
+ maplead:(d,g,c,m)=>`${d}. ${g} ${g===1?'entry':'entries'}, ${c} campaigns.${m?' Some campaigns appear under more than one entry.':''}`,
+ live:(n,g,c)=>`${n}: ${g} entries, ${c} campaigns.`,
+ lg1:'Filled dot: size shows award points',lg2:'Grand Prix',lg3:'Hollow dot: no awards, size shows number of sources',lg4:'Name opens the profile, dot opens or closes the branch',
+ thBrand:'Brand',thCamp:'Campaign',thPts:'Points',tree:'tree',pts:'points',
+ close:'Close',unverified:'Unverified',awardpts:'award points',page:'View the campaign page',film:'Watch the film',newtab:' (opens in a new tab)',onmap:'Show this campaign on the map',
+ credits:'Credits',others:'Same people, other campaigns',nocred:'No credits listed yet.',noother:'No one on this campaign has other credits in the Atlas yet.',via:v=>'via '+v,
+ recog:'Recognition',coverage:'Coverage',
+ src:v=>`Sources: award show results and the linked pages. ${v?'Credits verified against at least one named source.':'Award level not yet confirmed.'} We don't host images or films; links go to the original publisher.`,
+ random:'Show me a random campaign',brandsT:'Start from a brand.',brandsL:n=>`${n} brands, sorted by how many campaigns they have in the Atlas.`,
+ campT:'Campaigns',all:'All',country:'Country',
+ cols:['Brand','Campaign','Agency','Country','Year','Top award or type','Points'],
+ tcap:n=>`${n} campaigns. Select a heading to sort, a row to open the campaign.`,tnote:'Select a heading to sort, a row to open the campaign.',
+ months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+ nodes:{country:['Country','where the work comes from'],brand:['Brand','whose campaign it is'],agency:['Agency','who made it'],person:['Person','the people in the credits'],production:['Production company','who shot and produced it'],talent:['Talent','the faces and voices'],partner:['Partner brand','who it teamed up with'],award:['Award','where it won'],media:['Media','who wrote about it'],channel:['Channel','where people saw it'],era:['Decade','when it happened'],category:['Category','what kind of brand']},
+ kinds:{campaign:'Campaign',brand:'Brand',agency:'Agency or studio',production:'Production company',person:'Person',talent:'Talent',partner:'Partner brand'},
+ lk:{video:'Watch the video','case study':'Read the case study','press release':'Read the press release','brand page':'Open the brand page',article:'Read the article',archive:'Open the archive','campaign page':'View the campaign page',website:'Website',wikipedia:'Wikipedia',reference:'Reference',award:'See the award','award page':'See the award','award entry':'See the award entry',ruling:'Read the ruling',report:'Read the report',museum:'Museum page','case page':'Read the case study'},
+ about2:'About',covlab:'documented sources',facts:'Facts',involved:'Campaigns and moments',connects:'Connected brands',roles:'Roles in the Atlas',noprof:'We have no written profile yet. The facts below come from the credits in the Atlas.',showmap:'Show on the map',open:'Open profile',links:'Links',
+ kindAll:'All',kindAw:'Award-winning',kindMo:'Cultural moments',typeCol:'Award or type',verified:'Partly verified',
+ aboutT:'About the data',
+ about:`<p>Every credit in the Atlas is checked against at least one published source: award show results, agency case pages or trade press. Campaigns we could not fully confirm are marked Unverified.</p>
+<p>We don't host images or films. Links go to the original publisher, and all work belongs to its owners.</p>
+<h3>How we count points</h3><p>Grand Prix 10, Gold 6, Silver 3, Bronze 2, Shortlist or diploma 1. Recognition from shows without levels is shown with a hollow dot and no points. This is our own scale, used to compare shows. It is not an official ranking.</p><p>Moments without award points are sized by documented coverage: the number of distinct press outlets and source sites we found for them. It measures how well a moment is documented, not how good it was.</p>
+<h3>The four national shows</h3><p>Guldägget (Sweden's Gold Egg awards), Gullblyanten (Norway's Golden Pencil awards), Vuoden Huiput (Finland's Best of the Year awards, by Grafia) and Creative Circle Award (Denmark). International recognition comes from Cannes Lions, Eurobest, Epica, D&amp;AD and Effie.</p>
+<h3>Scope</h3><p>Campaigns, collaborations, launches and cultural moments from brands that started in Sweden, Norway, Finland or Denmark, from 2000 to 2026. Award-winning work from November 2023 onwards is joined by moments that shaped Nordic design and branding without awards: viral trends, designer collaborations, rebrands and store concepts.</p><h3>Profiles and links</h3><p>Select a brand, person, agency or studio to read its profile. Every campaign links to the campaign itself where we could find it: the film, the case study, the press release or the best article about it. Items we could only partly confirm are marked.</p>
+<h3>The ten objects</h3><p>Each kind of connection has its own object: a Dala horse for Country, an apple for Brand, an office chair for Agency, trainers for Person, a car for Production company, a disco ball for Talent, a gummy cherry for Partner brand, a cake for Award, a cocktail tray for Media and a flip phone for Channel.</p>
+<p class="t-cap muted" style="margin-top:28px">Updated 14 Nov 2026. Sample data for the prototype.</p>`},
+fi:{skip:'Siirry sisältöön','nav.map':'Kartta','nav.campaigns':'Kampanjat','nav.people':'Ihmiset','nav.about':'Tietoa',
+ t1:'Kuka teki pohjoismaista mainontaa,',t2:'ja kenen kanssa.',
+ lead:'Kartta pohjoismaisista kampanjoista, yhteistöistä ja kulttuuri-ilmiöistä sekä niiden tekijöistä. Ruotsi, Norja, Suomi ja Tanska vuodesta 2000 vuoteen 2026.',
+ 'search.label':'Hae Atlaksesta','search.ph':'Hae kampanjoita, brändejä, toimistoja tai ihmisiä','search.phm':'Hae Atlaksesta','search.btn':'Hae','search.res':'Hakutulokset',
+ 'search.none':q=>`Ei tuloksia haulle "${q}". Kokeile brändiä, toimistoa tai henkilöä, tai tarkista kirjoitusasu.`,
+ 'mode.brand':'Aloita brändistä','mode.node':'Tutki solmuittain','modes':'Miten aloitat','marquee':'Kymmenen solmutyyppiä. Valitse yksi, niin kartta avautuu siitä.',
+ back:'Takaisin hakuun',choose:'Valitse, mistä<br>aloitat.',
+ g_c:'Kampanjat',g_b:'Brändit',g_pb:'Kumppanibrändit',g_a:'Toimistot',g_p:'Ihmiset',g_pr:'Tuotantoyhtiöt',g_t:'Esiintyjät',
+ ncamp:n=>n+(n===1?' kampanja':' kampanjaa'),
+ nordics:'Pohjoismaat',expand:'Avaa kaikki',collapse:'Sulje kaikki',rf:{lead:'Perustajat ja johto',cd:'Luovat johtajat',copy:'Copy ja AD',design:'Muotoilu ja taide',film:'Elokuva, kuva, ääni',mkt:'Markkinointi',other:'Muut roolit'},astable:'Näytä taulukkona',groupby:'Ryhmittely',
+ maplead:(d,g,c,m)=>`${d}. ${g} ${g===1?'kohde':'kohdetta'}, ${c} kampanjaa.${m?' Sama kampanja voi näkyä usean kohteen alla.':''}`,
+ live:(n,g,c)=>`${n}: ${g} kohdetta, ${c} kampanjaa.`,
+ lg1:'Täysi piste: koko kertoo palkintopisteet',lg2:'Grand Prix',lg3:'Tyhjä piste: ei palkintoja, koko kertoo lähteiden määrän',lg4:'Nimestä aukeaa profiili, pisteestä haara auki tai kiinni',
+ thBrand:'Brändi',thCamp:'Kampanja',thPts:'Pisteet',tree:'puu',pts:'pistettä',
+ close:'Sulje',unverified:'Vahvistamaton',awardpts:'palkintopistettä',page:'Avaa kampanjasivu',film:'Katso elokuva',newtab:' (avautuu uuteen välilehteen)',onmap:'Näytä kampanja kartalla',
+ credits:'Tekijät',others:'Samat tekijät, muut kampanjat',nocred:'Tekijöitä ei ole vielä listattu.',noother:'Kenelläkään tämän kampanjan tekijöistä ei ole vielä muita kampanjoita Atlaksessa.',via:v=>'yhteys: '+v,
+ recog:'Tunnustukset',coverage:'Mediassa',
+ src:v=>`Lähteet: palkintogaalojen tulokset ja linkitetyt sivut. ${v?'Tekijät on tarkistettu vähintään yhdestä nimetystä lähteestä.':'Palkinnon tasoa ei ole vielä vahvistettu.'} Emme julkaise kuvia tai elokuvia itse, vaan linkit vievät alkuperäiselle julkaisijalle.`,
+ random:'Näytä satunnainen kampanja',brandsT:'Aloita brändistä.',brandsL:n=>`${n} brändiä järjestettynä sen mukaan, montako kampanjaa niillä on Atlaksessa.`,
+ campT:'Kampanjat',all:'Kaikki',country:'Maa',
+ cols:['Brändi','Kampanja','Toimisto','Maa','Vuosi','Paras palkinto tai tyyppi','Pisteet'],
+ tcap:n=>`${n} kampanjaa. Lajittele valitsemalla otsikko, avaa kampanja valitsemalla rivi.`,tnote:'Lajittele valitsemalla otsikko, avaa kampanja valitsemalla rivi.',
+ months:['tammikuu','helmikuu','maaliskuu','huhtikuu','toukokuu','kesäkuu','heinäkuu','elokuu','syyskuu','lokakuu','marraskuu','joulukuu'],
+ nodes:{country:['Maa','mistä työ on'],brand:['Brändi','kenen kampanja'],agency:['Toimisto','kuka sen teki'],person:['Henkilö','tekijät krediiteissä'],production:['Tuotantoyhtiö','kuka kuvasi ja tuotti'],talent:['Esiintyjät','kasvot ja äänet'],partner:['Kumppanibrändi','kenen kanssa tehtiin'],award:['Palkinto','missä se voitti'],media:['Media','kuka siitä kirjoitti'],channel:['Kanava','missä sen näki'],era:['Vuosikymmen','milloin se tapahtui'],category:['Kategoria','millainen brändi']},
+ kinds:{campaign:'Kampanja',brand:'Brändi',agency:'Toimisto tai studio',production:'Tuotantoyhtiö',person:'Henkilö',talent:'Esiintyjä',partner:'Kumppanibrändi'},
+ lk:{video:'Katso video','case study':'Lue case-kuvaus','press release':'Lue tiedote','brand page':'Avaa brändin sivu',article:'Lue artikkeli',archive:'Avaa arkistoversio','campaign page':'Avaa kampanjasivu',website:'Verkkosivu',wikipedia:'Wikipedia',reference:'Lähde',award:'Katso palkinto','award page':'Katso palkinto','award entry':'Katso kilpailutyö',ruling:'Lue päätös',report:'Lue raportti',museum:'Museon sivu','case page':'Lue case-kuvaus'},
+ about2:'Tietoa',covlab:'dokumentoitua lähdettä',facts:'Perustiedot',involved:'Kampanjat ja hetket',connects:'Yhdistää brändit',roles:'Roolit Atlaksessa',noprof:'Kirjoitettua profiilia ei vielä ole. Alla olevat tiedot tulevat Atlaksen krediiteistä.',showmap:'Näytä kartalla',open:'Avaa profiili',links:'Linkit',
+ kindAll:'Kaikki',kindAw:'Palkitut',kindMo:'Kulttuuri-ilmiöt',typeCol:'Palkinto tai tyyppi',verified:'Osittain vahvistettu',
+ aboutT:'Tietoa aineistosta',
+ about:`<p>Jokainen Atlaksen tekijätieto on tarkistettu vähintään yhdestä julkaistusta lähteestä: palkintogaalojen tuloksista, toimistojen case-sivuilta tai alan mediasta. Kampanjat, joita emme pystyneet vahvistamaan kokonaan, on merkitty vahvistamattomiksi.</p>
+<p>Emme julkaise kuvia tai elokuvia itse. Linkit vievät alkuperäiselle julkaisijalle, ja kaikki työt kuuluvat omistajilleen.</p>
+<h3>Miten pisteet lasketaan</h3><p>Grand Prix 10, kulta 6, hopea 3, pronssi 2, shortlist tai diplomi 1. Kilpailuista, joissa ei ole tasoja, saatu tunnustus näkyy tyhjänä pisteenä ilman pisteitä. Asteikko on oma, ja sen avulla kilpailuja voi verrata keskenään. Se ei ole virallinen ranking.</p><p>Hetket, joilla ei ole palkintopisteitä, näkyvät kokoisinaan dokumentoidun näkyvyyden mukaan: kuinka monesta eri mediasta ja lähdesivustosta ne löytyivät. Luku kertoo, kuinka hyvin hetki on dokumentoitu, ei sitä, kuinka hyvä se oli.</p>
+<h3>Neljä kansallista kilpailua</h3><p>Guldägget (Ruotsi), Gullblyanten (Norja), Grafian Vuoden Huiput (Suomi) ja Creative Circle Award (Tanska). Kansainvälinen tunnustus tulee Cannes Lionsista, Eurobestista, Epicasta, D&amp;ADista ja Effiestä.</p>
+<h3>Rajaus</h3><p>Ruotsissa, Norjassa, Suomessa tai Tanskassa syntyneiden brändien kampanjat, yhteistyöt, lanseeraukset ja kulttuuri-ilmiöt vuodesta 2000 vuoteen 2026. Marraskuusta 2023 alkaen palkittujen töiden rinnalla on hetkiä, jotka muovasivat pohjoismaista muotoilua ja brändäystä ilman palkintoja: viraalitrendejä, suunnittelijayhteistöitä, brändiuudistuksia ja myymäläkonsepteja.</p><h3>Profiilit ja linkit</h3><p>Valitse brändi, henkilö, toimisto tai studio, niin näet sen profiilin. Jokaisesta kampanjasta on linkki itse kampanjaan, jos se löytyi: elokuva, case-kuvaus, tiedote tai paras artikkeli. Osittain vahvistetut kohteet on merkitty.</p>
+<h3>Kymmenen esinettä</h3><p>Jokaisella yhteystyypillä on oma esineensä: dalahevonen on maa, omena brändi, toimistotuoli toimisto, lenkkarit henkilö, auto tuotantoyhtiö, discopallo esiintyjät, kumikirsikka kumppanibrändi, kakku palkinto, cocktailtarjotin media ja simpukkapuhelin kanava.</p>
+<p class="t-cap muted" style="margin-top:28px">Päivitetty 14.11.2026. Prototyypin esimerkkiaineisto.</p>`}};
+const t=(k,...a)=>{const v=I[L][k]??I.en[k];return typeof v==='function'?v(...a):v};
+const FI=()=>L==='fi';
+const cty=c=>FI()?(COUNTRY_FI[c]||c):c;
+const role=r=>{if(!FI())return r;if(r.startsWith('Client, '))return 'Asiakas, '+r.slice(8);return ROLE_FI[r]||r};
+const lvl=l=>FI()?(LEVEL_FI[l]||l):(l==='Award'?'Winner':l);
+const desc=c=>FI()?(c.fi||DESC_FI[c.id]||c.desc):c.desc;
+const kindT=k=>FI()?(KIND_FI[k]||k):k;
+const when=d=>{const [y,m]=d.split('-');return m?t('months')[+m-1]+' '+y:y};
+const nN=k=>t('nodes')[k][0], nD=k=>t('nodes')[k][1];
+const disp=(k,v)=>k==='country'?cty(v):k==='channel'&&FI()?(CH_FI[v]||v):k==='category'&&FI()?(CAT_FI[v]||v):v;
+
+/* merge research moments into the campaign list */
+DATA.forEach(c=>{c.kind??='Campaign';c.links??=[];if(c.pg)c.links.push([c.pg,'campaign page']);if(c.vid)c.links.push([c.vid,'video'])});
+MOMENTS.forEach(m=>DATA.push(m));
+DATA.forEach(x=>{for(const k of["ag","pr"]){const a=[].concat(x[k]||[]).filter(Boolean);x[k+"s"]=a;x[k]=a[0]||""}});
+const CATN=v=>{v=String(v||'');if(/fash|textile|fragrance/i.test(v))return 'Fashion';if(/home|furn|design|retail/i.test(v))return 'Home and design';if(/food|drink|sweet/i.test(v))return 'Food and drink';if(/tech|telecom|health/i.test(v))return 'Tech';if(/car|auto|transport|logist/i.test(v))return 'Cars and transport';if(/gam|entertain|toy|bett/i.test(v))return 'Games and entertainment';if(/bank|financ|insur/i.test(v))return 'Finance';if(/travel|place/i.test(v))return 'Travel and places';return 'Other'};
+const catOf=c=>{const p=PROFILES[c.b];const f=p&&p.f.find(x=>x[0]==='Category');return CATN(c.cat||(f&&f[1]))};
+const CAT_FI={'Fashion':'Muoti','Home and design':'Koti ja muotoilu','Food and drink':'Ruoka ja juoma','Tech':'Teknologia','Cars and transport':'Autot ja liikenne','Games and entertainment':'Pelit ja viihde','Finance':'Rahoitus','Travel and places':'Matkailu ja paikat','Other':'Muut'};
+const cov=c=>new Set([...(c.med||[]),...(c.links||[]).map(l=>{try{return new URL(l[0]).hostname.replace(/^www\./,'')}catch(e){return l[0]}})]).size;
+const KIND_FI={'Recognition':'Tunnustus','Campaign':'Kampanja','Viral trend':'Viraali-ilmiö','Product launch':'Tuotelanseeraus','Store concept':'Myymäläkonsepti','Rebrand':'Brändiuudistus','Film':'Elokuva','Collaboration':'Yhteistyö','Brand launch':'Brändin lanseeraus','Corporate':'Yritysuutinen','Print':'Printti','Collection':'Mallisto','Event':'Tapahtuma','OOH':'Ulkomainonta','Product':'Tuote','Installation':'Installaatio','Packaging':'Pakkaus','Product design':'Tuotemuotoilu','Show':'Näytös','Branded film':'Brändielokuva','Sonic identity':'Ääni-identiteetti','Feature film':'Pitkä elokuva','Partnership':'Kumppanuus','Anniversary':'Juhlavuosi'};
+Object.assign(CH_FI,{'Packaging':'Pakkaus','Store':'Myymälä','Event':'Tapahtuma','Show':'Näytös'});
+const LV={'Black Pencil':10,'Best of Show':10,'Grand Prix':10,'Gold':6,'Silver':3,'Bronze':2,'Shortlist':1,'Diploma':1,'Award':0};
+const top=c=>{let b=null;for(const a of c.aw){if(!b||LV[a[2]]>LV[b[2]])b=a}return b};
+const CC={Sweden:'SE',Norway:'NO',Finland:'FI',Denmark:'DK',Iceland:'IS'};
+const isGP=c=>c.aw.some(a=>a[2]==='Grand Prix');
+
+/* ten nodes; row = marquee size (Figma 04), sun = image box (Figma 06) */
+const NODES=[
+ {k:'country',img:'01-country',row:[100,120],sun:[125,150],get:c=>[c.c]},
+ {k:'brand',img:'02-brand',row:[104,112],sun:[130,140],get:c=>[c.b]},
+ {k:'agency',img:'03-agency',row:[96,124],sun:[120,155],get:c=>c.ags},
+ {k:'person',img:'04-person',row:[112,116],sun:[140,145],get:c=>c.ppl.map(p=>p[0])},
+ {k:'production',img:'05-production',row:[250,88],sun:[312,110],get:c=>c.prs,wide:1},
+ {k:'talent',img:'06-talent',row:[112,112],sun:[140,140],get:c=>c.tal.map(t=>t[0])},
+ {k:'partner',img:'07-partner',row:[92,116],sun:[115,145],get:c=>c.pt},
+ {k:'award',img:'08-award',row:[152,96],sun:[190,120],get:c=>[...new Set(c.aw.map(a=>a[0]))]},
+ {k:'media',img:'09-media',row:[108,120],sun:[135,150],get:c=>c.med},
+ {k:'channel',img:'10-channel',row:[48,120],sun:[60,150],get:c=>c.ch}
+];
+const EXTRA=[{k:'era',get:c=>[c.d.slice(0,3)+'0s']},{k:'category',get:c=>[catOf(c)]}];
+const ALLN=[...NODES,...EXTRA];
+const NK=Object.fromEntries(ALLN.map(n=>[n.k,n]));
+const PROFILABLE=['brand','agency','person','production','talent','partner'];
+const byId=Object.fromEntries(DATA.map(c=>[c.id,c]));
+function credits(c){const r=[];c.ags.forEach(a=>r.push({t:a,role:'Agency'}));if(c.grp)r.push({t:c.grp,role:'Agency network'});c.prs.forEach(a=>r.push({t:a,role:'Production company'}));
+ c.ppl.forEach(p=>r.push({t:p[0],role:p[1]}));c.tal.forEach(p=>r.push({t:p[0],role:p[1]}));c.pt.forEach(p=>r.push({t:p,role:'Partner brand'}));return r}
+const IDX={};DATA.forEach(c=>credits(c).forEach(e=>{(IDX[e.t]??=new Set()).add(c.id)}));
+/* entities that can open a profile: brands, partner brands, agencies, production companies, people, talent */
+const ENTS={};
+const addE=(name,type,cid,role)=>{if(!name)return;const sl=slug(name);const e=ENTS[sl]??={name,types:new Set(),cs:new Set(),roles:new Set()};e.types.add(type);if(cid)e.cs.add(cid);if(role)e.roles.add(role)};
+DATA.forEach(c=>{addE(c.b,'brand',c.id);c.pt.forEach(p=>addE(p,'partner',c.id));c.ags.forEach(a=>addE(a,'agency',c.id,'Agency'));addE(c.grp,'agency',c.id,'Agency network');c.prs.forEach(a=>addE(a,'production',c.id,'Production company'));c.ppl.forEach(p=>addE(p[0],'person',c.id,p[1]));c.tal.forEach(p=>addE(p[0],'talent',c.id,p[1]))});
+Object.entries(PROFILES).forEach(([n,p])=>{const sl=slug(n);if(!ENTS[sl])ENTS[sl]={name:n,types:new Set([p.k]),cs:new Set(),roles:new Set()}});
+const pslug=n=>slug(n);
+const typeOf=e=>{const p=PROFILES[e.name];if(p)return p.k;for(const t of ['brand','agency','production','person','talent','partner'])if(e.types.has(t))return t};
+
+/* ROUTER (plain #name only) */
+let view='',base='',sunFrom=null;
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function setNav(k){$$('nav.main a').forEach(a=>{if(a.dataset.nav===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function show(id){$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));view=id}
+function route(){
+ $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+ const h=decodeURIComponent(location.hash.slice(1))||'home';let m;
+ if(h.startsWith('c-')||h.startsWith('p-')){if(!view){show('v-home');setNav('home');homeIn()}h.startsWith('c-')?openSheet(h.slice(2)):openProfile(h.slice(2));return}
+ if(h===base&&view){closeSheet(false);return}
+ base=h;closeSheet(false);
+ if(renderView(h)===false)return go('home');
+ scrollTo(0,0);
+}
+function renderView(h){let m;
+ if(h==='home'){show('v-home');setNav('home');homeIn()}
+ else if(h==='explore'){show('v-sun');setNav('home');renderSun()}
+ else if(h==='brands'){show('v-brands');setNav('home');renderBrands()}
+ else if(h==='campaigns'){show('v-campaigns');setNav('campaigns');renderTable()}
+ else if(h==='about'){show('v-about');setNav('about');renderAbout()}
+ else if(m=h.match(/^map-([a-z]+)(?:-at-(.+))?$/)){if(!NK[m[1]])return false;show('v-map');setNav(m[1]==='person'?'person':'home');renderMap(m[1],m[2]||'')}
+ else return false;
+}
+addEventListener('hashchange',route);
+$('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+
+/* static texts */
+function applyLang(){
+ document.documentElement.lang=FI()?'fi':'en-GB';
+ $$('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+ $$('.lang button').forEach(b=>{const on=b.dataset.lang===L;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $('#res').setAttribute('aria-label',t('search.res'));$('#modes').setAttribute('aria-label',t('modes'));$('#marquee').setAttribute('aria-label',t('marquee'));
+ $('#h1sr').textContent=t('t1')+' '+t('t2');$('#sunh').innerHTML=t('choose');$('#sunh-m').textContent=t('choose').replace('<br>',' ');
+ ph();buildTrack();buildENT();
+}
+const ph=()=>{$('#q').placeholder=mobile()?t('search.phm'):t('search.ph')};
+addEventListener('resize',ph);
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{if(L===b.dataset.lang)return;L=b.dataset.lang;try{localStorage.setItem('atlas-lang',L)}catch(e){}
+ applyLang();renderView(base||'home');if(location.hash.startsWith('#c-'))openSheet(location.hash.slice(3));if(location.hash.startsWith('#p-'))openProfile(location.hash.slice(3))}));
+
+/* 04 HOME: typing, then reveal */
+let typed=false;
+function paintTitle(n){const L1=t('t1'),L2=t('t2');n=Math.min(n,L1.length+L2.length);const a=L1.slice(0,n),b=n>L1.length?L2.slice(0,n-L1.length):'';$('#typed').innerHTML=esc(a)+(n>L1.length?'<br>'+esc(b):'')}
+function homeIn(){
+ const reveal=()=>['#lead','#searchbox','#modes','#marquee'].forEach((s,i)=>setTimeout(()=>$(s).classList.add('in'),RM?0:i*150));
+ let seen=false;try{seen=sessionStorage.getItem('typed')==='1'}catch(e){}
+ const N=t('t1').length+t('t2').length;
+ if(typed||seen||RM){paintTitle(N);typed=true;reveal();return}
+ let i=0;paintTitle(0);
+ const step=()=>{i++;paintTitle(i);if(i<N)setTimeout(step,i===t('t1').length?320:38+Math.random()*42);else{typed=true;try{sessionStorage.setItem('typed','1')}catch(e){}setTimeout(reveal,200)}};
+ setTimeout(step,450);
+}
+const objHTML=(n,dup)=>`<button class="obj" data-node="${n.k}" style="width:${n.row[0]}px;height:${n.row[1]}px" ${dup?'tabindex="-1" aria-hidden="true"':`aria-label="${esc(nN(n.k))}, ${esc(nD(n.k))}"`}><img src="img/${n.img}.webp" alt="" style="width:100%;object-fit:contain"></button>`;
+let trackH=0;
+function buildTrack(){const tr=$('#track');tr.innerHTML=NODES.map(n=>objHTML(n)).join('');const w=tr.scrollWidth>200?tr.scrollWidth+36:(innerWidth<=640?900:1516);const h=Math.max(1,Math.ceil(innerWidth/w));trackH=h;let html=tr.innerHTML;const dup=NODES.map(n=>objHTML(n,1)).join('');for(let i=1;i<2*h;i++)html+=dup;tr.innerHTML=html;tr.style.animationDuration=60*h+'s'}
+addEventListener('resize',()=>{clearTimeout(buildTrack.t);buildTrack.t=setTimeout(()=>{const tr=$('#track');const w=tr.scrollWidth>400?tr.scrollWidth/(2*trackH):(innerWidth<=640?900:1516);if(Math.ceil(innerWidth/w)!==trackH)buildTrack()},200)});
+$('#track').addEventListener('click',e=>{const b=e.target.closest('[data-node]');if(b)go('map-'+b.dataset.node)});
+$('#m-node').addEventListener('click',()=>{sunFrom={};const vw=innerWidth;$$('#track .obj').forEach(b=>{const r=b.getBoundingClientRect(),k=b.dataset.node,vis=Math.min(r.right,vw)-Math.max(r.left,0);if(vis>0&&(!sunFrom[k]||vis>sunFrom[k].vis))sunFrom[k]={r,vis}});go('explore')});
+$('#m-brand').addEventListener('click',()=>go('brands'));
+
+/* SEARCH */
+let ENT=[];
+function buildENT(){ENT=[];
+ DATA.forEach(c=>ENT.push({g:t('g_c'),t:c.n,s:c.b,act:()=>go('c-'+c.id)}));
+ const uniq=(arr,g,k,sub)=>[...new Set(arr.filter(Boolean))].forEach(v=>ENT.push({g,t:v,s:sub(v),act:()=>go(ENTS[slug(v)]?`p-${slug(v)}`:`map-${k}-at-${slug(v)}`)}));
+ uniq(DATA.map(c=>c.b),t('g_b'),'brand',v=>CC[DATA.find(c=>c.b===v).c]);
+ uniq(DATA.flatMap(c=>c.pt),t('g_pb'),'partner',()=>nN('partner'));
+ uniq(DATA.flatMap(c=>c.ags),t('g_a'),'agency',v=>t('ncamp',DATA.filter(c=>c.ags.includes(v)).length));
+ uniq(DATA.flatMap(c=>c.ppl.map(p=>p[0])),t('g_p'),'person',v=>role(DATA.find(c=>c.ppl.some(p=>p[0]===v)).ppl.find(p=>p[0]===v)[1]));
+ uniq(DATA.flatMap(c=>c.prs),t('g_pr'),'production',()=>role('Production company'));
+ uniq(DATA.flatMap(c=>c.tal.map(x=>x[0])),t('g_t'),'talent',()=>nN('talent'));
+ ENT.forEach(e=>e.f=fold(e.t+' '+e.s));
+ if(q.value.trim())search()}
+let hits=[],act=-1;const q=$('#q'),res=$('#res');
+function search(){const v=fold(q.value.trim());act=-1;
+ if(!v){res.classList.remove('on');q.setAttribute('aria-expanded','false');return}
+ hits=ENT.filter(e=>v.split(/\s+/).every(w=>e.f.includes(w))).slice(0,10);
+ if(!hits.length)res.innerHTML=`<div class="none">${esc(t('search.none',q.value))}</div>`;
+ else{let g='',h='';hits.forEach((e,i)=>{if(e.g!==g){g=e.g;h+=`<div class="gh">${g}</div>`}h+=`<div role="option" id="o${i}" aria-selected="false" data-i="${i}" data-x="1"><span>${esc(e.t)}</span><span>${esc(e.s)}</span></div>`});res.innerHTML=h}
+ res.classList.add('on');q.setAttribute('aria-expanded','true')}
+function mark(){$$('#res [role=option]').forEach(o=>o.setAttribute('aria-selected',o.dataset.i==act));q.setAttribute('aria-activedescendant',act>=0?'o'+act:'')}
+q.addEventListener('input',search);
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(act+1,hits.length-1);mark();e.preventDefault()}else if(e.key==='ArrowUp'){act=Math.max(act-1,0);mark();e.preventDefault()}else if(e.key==='Escape')res.classList.remove('on')});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();if(!q.value.trim()){q.focus();return}search();const h=hits[act>=0?act:0];if(h){res.classList.remove('on');h.act()}});
+res.addEventListener('click',e=>{const o=e.target.closest('[role=option]');if(o){res.classList.remove('on');hits[+o.dataset.i].act()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))res.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&view==='v-home'){e.preventDefault();q.focus()}});
+
+/* 06 SUN: fixed 1440x820 stage from Figma, scaled to fit; raised 115 and shifted 46 stage units as in Figma frame 03 */
+const SUN_DY=-115,SUN_DX=-46;
+function renderSun(){
+ const st=$('#stage');$$('#stage .lab,#stage .pic').forEach(n=>n.remove());
+ $('#ngrid').innerHTML=NODES.map(n=>`<button data-node="${n.k}"><img class="${n.wide?'wide':''}" src="img/${n.img}.webp" alt=""><span class="t-card">${esc(nN(n.k))}</span><span class="t-cap muted">${esc(nD(n.k))}</span></button>`).join('');
+ $('#sunh-m').classList.toggle('sr',!mobile());
+ const cx=720,cy=410;let rays='';
+ NODES.forEach((n,i)=>{const a=(-54+i*36)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+  rays+=`<line x1="${cx+230*ca}" y1="${cy+108*sa}" x2="${cx+330*ca}" y2="${cy+178*sa}" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${RM||!sunFrom?0:1}"/>`;
+  const lx=cx+400*ca,ly=cy+222*sa;
+  const lab=document.createElement('button');lab.className='lab';lab.dataset.node=n.k;lab.style.left=lx+'px';lab.style.top=ly+'px';
+  lab.innerHTML=`<span class="t-card">${esc(nN(n.k))}</span><span class="t-cap muted">${esc(nD(n.k))}</span>`;st.appendChild(lab);
+  const [w,h]=n.sun;const Ln=Math.hypot(lx-cx,ly-cy),ux=(lx-cx)/Ln,uy=(ly-cy)/Ln;
+  const d=Math.abs(ux)*lab.offsetWidth/2+Math.abs(uy)*lab.offsetHeight/2+14+Math.abs(ux)*w/2+Math.abs(uy)*h/2;
+  const pic=document.createElement('button');pic.className='pic';pic.dataset.node=n.k;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');
+  pic.style.cssText=`width:${w}px;height:${h}px;left:${lx+ux*d}px;top:${ly+uy*d}px`;pic.innerHTML=`<img src="img/${n.img}.webp" alt="">`;st.appendChild(pic);
+  if(!RM&&sunFrom)lab.style.opacity=0;
+ });
+ $('#rays').innerHTML=rays;fitSun();
+ if(!RM&&sunFrom&&!mobile()){const s=fitSun();
+  $$('#stage .pic').forEach((p,i)=>{const f=sunFrom[p.dataset.node];if(!f)return;const to=p.getBoundingClientRect(),fr=f.r;
+   const dx=((fr.left+fr.width/2)-(to.left+to.width/2))/s,dy=((fr.top+fr.height/2)-(to.top+to.height/2))/s,sc=fr.height/to.height;
+   p.animate([{transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) scale(${sc})`},{transform:'translate(-50%,-50%)'}],{duration:750,delay:i*30,easing:'cubic-bezier(.19,1,.22,1)',fill:'backwards'})});
+  $$('#rays line').forEach((l,i)=>l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:420,delay:450+i*30,easing:'cubic-bezier(.19,1,.22,1)',fill:'forwards'}));
+  $$('#stage .lab').forEach((l,i)=>l.animate([{opacity:0},{opacity:1}],{duration:300,delay:650+i*30,fill:'forwards'}));
+  $('#sunh').animate([{opacity:0},{opacity:1}],{duration:400,delay:900,fill:'backwards'});
+ }
+ sunFrom=null;
+}
+function fitSun(){const w=$('#sw').clientWidth||innerWidth,h=Math.max(520,innerHeight-76-42);const s=Math.min(innerHeight>=900?1.35:1,w/1440,h/820);
+ $('#stage').style.transform=`translateX(-50%) scale(${s}) translateX(${SUN_DX}px)`;$('#sw').style.height=(820+SUN_DY)*s+'px';$('#sw').style.marginTop=innerHeight>=900?Math.max(0,(h-(820+SUN_DY)*s)/2)+32+'px':'0';$('#stage').style.top=SUN_DY*s+'px';return s}
+$('#v-sun').addEventListener('click',e=>{const b=e.target.closest('[data-node]');if(b)go('map-'+b.dataset.node)});
+
+/* 07 MAP */
+let M={k:'',focus:'',open:new Set(),sopen:new Set(),groups:[],subs:null};
+const RFAM=[['lead',/founder|ceo|owner|managing director|chair|president|^son$|heir/i],['cd',/creative director|^ecd|chief creative|creative lead|head of creative/i],['copy',/copywriter|art director|writer|^creative$/i],['mkt',/marketing|cmo|brand manager|brand director|client|strateg|planner|account|communication|^vp|head of/i],['film',/photograph|^director|producer|editor|sound|music|composer|cinemat|animat|film/i],['design',/design|illustrat|typograph|textile|stylist|perfumer|architect|artist|ceramic|craft/i]];
+const famOf=r=>(RFAM.find(([,re])=>re.test(r))||['other'])[0];
+const topOf=a=>{const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return Object.entries(m).sort((x,y)=>y[1]-x[1])[0]?.[0]};
+const SUBF={brand:g=>g.cs[0].c,agency:g=>topOf(g.cs.map(c=>c.c)),production:g=>topOf(g.cs.map(c=>c.c)),talent:g=>topOf(g.cs.map(c=>c.c)),partner:g=>topOf(g.cs.map(c=>c.c)),media:g=>topOf(g.cs.map(c=>c.c)),
+ person:g=>topOf(g.cs.flatMap(c=>c.ppl.filter(p=>p[0]===g.name).map(p=>famOf(p[1]))))};
+function subsFor(k,groups){if(!SUBF[k]||groups.length<=20)return null;const m={};
+ groups.forEach(g=>{g.sub=SUBF[k](g)||'other';(m[g.sub]??=[]).push(g)});
+ return Object.entries(m).map(([key,gs])=>({key,slug:'s-'+slug(key),label:k==='person'?t('rf')[key]:cty(key),gs})).sort((a,b)=>(a.key==='other')-(b.key==='other')||b.gs.length-a.gs.length)}
+function groupsFor(k){const g={};DATA.forEach(c=>NK[k].get(c).forEach(v=>{if(v)(g[v]??=[]).push(c)}));
+ return Object.entries(g).map(([name,cs])=>({name,label:disp(k,name),slug:slug(name),cs:cs.sort((a,b)=>(b.pts??-1)-(a.pts??-1))})).sort((a,b)=>b.cs.length-a.cs.length||a.label.localeCompare(b.label,L,{sensitivity:'base'}))}
+function renderMap(k,focus){
+ const changed=M.k!==k;M.k=k;M.focus=focus;M.groups=groupsFor(k);M.subs=subsFor(k,M.groups);
+ if(M.subs)M.groups=M.subs.flatMap(s=>s.gs);
+ if(changed){M.open=new Set(M.subs&&mobile()?[]:M.groups.map(g=>g.slug));M.sopen=new Set()}
+ if(focus){M.open.add(focus);const fs=M.subs&&M.subs.find(s=>s.gs.some(g=>g.slug===focus));if(fs)M.sopen.add(fs.slug)}
+ const tot=new Set(M.groups.flatMap(g=>g.cs.map(c=>c.id))).size,fg=M.groups.find(g=>g.slug===focus);
+ const multi=['person','talent','partner','media','award','channel'].includes(k);if(k==='era')M.groups.sort((a,b)=>b.name.localeCompare(a.name));
+ const d=nD(k);
+ $('#v-map').innerHTML=`
+ <div class="mapbar"><div class="crumb t-nav"><button class="u" data-go="explore">${t('nordics')}</button> ›  <b>${esc(nN(k))}</b>${fg?` ›  <b>${esc(fg.label)}</b>`:''}</div>
+  <div style="display:flex;gap:24px;align-items:center"><button class="t-nav u" id="exp">${allOpen()?t('collapse'):t('expand')}</button><a class="pill" href="#campaigns">${t('astable')}</a></div></div>
+ <div class="maphead">${NK[k].img?`<img src="img/${NK[k].img}.webp" alt="">`:''}<div><h2 class="t-dm" id="maph">${esc(nN(k))}</h2><p class="t-lead muted">${esc(t('maplead',d.charAt(0).toUpperCase()+d.slice(1),M.groups.length,tot,multi))}</p></div></div>
+ <div class="groupby" role="group" aria-label="${t('groupby')}">${ALLN.map(x=>`<button class="pill chip${x.k===k?' on':''}" aria-pressed="${x.k===k}" data-k="${x.k}">${esc(nN(x.k))}</button>`).join('')}</div>
+ <div class="legend t-cap muted"><span><i style="width:12px;height:12px;background:var(--ink)"></i>${t('lg1')}</span><span><i style="width:10px;height:10px;background:var(--red)"></i>${t('lg2')}</span><span><i style="width:10px;height:10px;box-shadow:inset 0 0 0 1px var(--ink)"></i>${t('lg3')}</span><span class="opt">${t('lg4')}</span></div>
+ <div class="tree" id="tree"></div><div class="acc" id="acc"></div>`;
+ $('#live').textContent=t('live',nN(k),M.groups.length,tot);
+ drawTree();drawAcc();
+ if(focus)setTimeout(()=>{const el=document.querySelector(mobile()?`#acc [data-g="${CSS.escape(focus)}"]`:`.g[data-g="${CSS.escape(focus)}"]`);el&&el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},80);
+}
+$('#v-map').addEventListener('click',e=>{const tg=e.target;
+ const gb=tg.closest('[data-k]');if(gb){go('map-'+gb.dataset.k);return}
+ const gg=tg.closest('[data-go]');if(gg){go(gg.dataset.go);return}
+ if(tg.id==='exp'){const all=allOpen();M.open=new Set(all?[]:M.groups.map(g=>g.slug));M.sopen=new Set(all||!M.subs?[]:M.subs.map(s=>s.slug));tg.textContent=all?t('expand'):t('collapse');drawTree();drawAcc();return}
+ const sb=tg.closest('.s');if(sb){toggleS(sb.dataset.s);return}
+ const pl=tg.closest('[data-p]');if(pl){go('p-'+pl.dataset.p);return}
+ const g=tg.closest('.g');if(g){toggleG(g.dataset.g);return}
+ const l=tg.closest('[data-c]');if(l)go('c-'+l.dataset.c)});
+$('#v-map').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const sb=e.target.closest('.s');if(sb){e.preventDefault();toggleS(sb.dataset.s);return}const g=e.target.closest('.g');if(g){e.preventDefault();toggleG(g.dataset.g);return}const l=e.target.closest('.leaf');if(l){e.preventDefault();go('c-'+l.dataset.c)}});
+const allOpen=()=>M.open.size===M.groups.length&&(!M.subs||M.sopen.size===M.subs.length);
+function toggleS(sl){M.sopen.has(sl)?M.sopen.delete(sl):M.sopen.add(sl);drawTree();drawAcc();const el=document.querySelector(`.s[data-s="${CSS.escape(sl)}"]`);el&&el.focus({preventScroll:true});const b=$('#exp');if(b)b.textContent=allOpen()?t('collapse'):t('expand')}
+function toggleG(sl){M.open.has(sl)?M.open.delete(sl):M.open.add(sl);drawTree();const el=document.querySelector(`.g[data-g="${CSS.escape(sl)}"]`);el&&el.focus({preventScroll:true})}
+function drawTree(){
+ const box=$('#tree');if(!box||mobile())return;const W=box.clientWidth;if(!W)return;
+ const k=W/1314,X=x=>(x-63)*k;
+ const SB=!!M.subs,XS=X(380),XG=X(SB?640:560),XL=X(800),XB=X(818),XC=X(990),XP=W;
+ const RH=30;let y=58;const rows=[];
+ const layG=(g,gi)=>{if(gi)y+=6;if(M.open.has(g.slug)){const ys=g.cs.map(()=>{const yy=y;y+=RH;return yy});g.y=(ys[0]+ys[ys.length-1])/2;g.cs.forEach((c,i)=>rows.push({g,c,y:ys[i]}))}else{g.y=y;y+=RH}};
+ let VG=M.groups;
+ if(SB){VG=[];M.subs.forEach((s,si)=>{if(si)y+=14;if(M.sopen.has(s.slug)){s.gs.forEach(layG);VG.push(...s.gs);s.y=s.gs[0].y}else{s.y=y;y+=RH}})}else M.groups.forEach(layG);
+ const tops=SB?M.subs:M.groups;
+ const H=y,rootY=SB?tops[0].y:(tops[0].y+tops[tops.length-1].y)/2,hot=M.focus,hotS=SB&&(M.subs.find(s=>s.gs.some(g=>g.slug===hot))||{}).slug;
+ const gmax=SB?Math.floor((XG-XS-34)/7.8):99,cut=x=>x.length>gmax?x.slice(0,gmax-1)+'…':x;
+ const cv=(x1,y1,x2,y2,c)=>`<path class="lk ${c||''}" d="M${x1} ${y1}C${(x1+x2)/2} ${y1} ${(x1+x2)/2} ${y2} ${x2} ${y2}"/>`;
+ let Ls='',N='';
+ N+=`<text x="${XB}" y="0" dy="1em" font-size="13" fill="var(--muted)">${t('thBrand')}</text><text x="${XC}" y="0" dy="1em" font-size="13" fill="var(--muted)">${t('thCamp')}</text><text x="${XP}" y="0" dy="1em" font-size="13" fill="var(--muted)" text-anchor="end">${t('thPts')}</text>`;
+ N+=`<text id="rootl" x="0" y="${rootY}" dy=".35em" font-size="16" font-weight="600" letter-spacing="-.16">${esc(nN(M.k))}</text>`;
+ if(SB)M.subs.forEach(s=>{const op=M.sopen.has(s.slug),w=s.label.length*8+40;
+  N+=`<g class="s" data-s="${esc(s.slug)}" role="button" tabindex="0" aria-expanded="${op}" aria-label="${esc(s.label)}, ${s.gs.length}"><rect class="hit" x="${XS-w}" y="${s.y-14}" width="${w+12}" height="28" rx="5" fill="transparent"/><text class="sl" x="${XS-10}" y="${s.y}" dy=".35em" text-anchor="end" font-size="15" font-weight="700" letter-spacing="-.15">${esc(s.label)} <tspan font-weight="400" font-size="13" fill="var(--muted)">${s.gs.length}</tspan></text><circle cx="${XS}" cy="${s.y}" r="5" fill="${op?'var(--ink)':'var(--bg)'}" stroke="var(--ink)"/></g>`;
+  Ls+=`<path class="lk root ${s.slug===hotS?'hot':''}" data-to="${esc(s.slug)}"/>`;});
+ VG.forEach(g=>{const op=M.open.has(g.slug);
+  N+=`<g class="g" data-g="${esc(g.slug)}" role="button" tabindex="0" aria-expanded="${op}" aria-label="${esc(g.label)}, ${esc(t('ncamp',g.cs.length))}"><rect class="hit" x="${XG-Math.min(SB?XG-XS-20:XG-80,cut(g.label).length*8+40)}" y="${g.y-14}" width="${Math.min(SB?XG-XS-20:XG-80,cut(g.label).length*8+40)+12}" height="28" rx="5" fill="transparent"/><text class="gl" ${PROFILABLE.includes(M.k)&&ENTS[g.slug]?`data-p="${g.slug}"`:''} x="${XG-10}" y="${g.y}" dy=".35em" text-anchor="end" font-size="14" font-weight="600" letter-spacing="-.14">${esc(cut(g.label))} <tspan font-weight="400" font-size="13" fill="var(--muted)">${g.cs.length}</tspan></text><circle cx="${XG}" cy="${g.y}" r="4.5" fill="${op?'var(--ink)':'var(--bg)'}" stroke="var(--ink)"/></g>`;
+  Ls+=SB?`<path class="lk sg ${g.slug===hot?'hot':''}" data-to="${esc(g.slug)}" data-from="${esc('s-'+slug(g.sub))}"/>`:`<path class="lk root ${g.slug===hot?'hot':''}" data-to="${esc(g.slug)}"/>`;});
+ rows.forEach(r=>{const c=r.c,h=r.g.slug===hot;Ls+=cv(XG,r.g.y,XL,r.y,h?'hot':'');
+  const rr=c.pts==null?3.5+Math.sqrt(cov(c))*1.25:4+Math.sqrt(c.pts)*1.25,fill=c.pts==null?'var(--bg)':isGP(c)?'var(--red)':'var(--ink)';
+  const maxc=Math.floor((XP-XC-40)/7.4),nm=c.n.length>maxc?c.n.slice(0,maxc-1)+'…':c.n;
+  N+=`<g class="leaf" data-c="${c.id}" role="link" tabindex="0" aria-label="${esc(c.b+', '+c.n+(c.pts!=null?', '+c.pts+' '+t('pts'):''))}"><rect class="hit" x="${XL-14}" y="${r.y-14}" width="${XP-XL+16}" height="28" rx="5" fill="transparent"/><circle cx="${XL}" cy="${r.y}" r="${rr}" fill="${fill}" ${c.pts==null?'stroke="var(--ink)"':''}/><text x="${XB}" y="${r.y}" dy=".35em" font-size="14" fill="var(--muted)">${esc(c.b)}</text><text class="cn" x="${XC}" y="${r.y}" dy=".35em" font-size="14" font-weight="${h?600:500}" ${h?'text-decoration="underline"':''}>${esc(nm)}</text><text x="${XP}" y="${r.y}" dy=".35em" text-anchor="end" font-size="14" font-weight="600" style="font-variant-numeric:tabular-nums">${c.pts??''}</text></g>`;});
+ box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(nN(M.k))} ${t('tree')}">${Ls}${N}<circle id="rootd" r="5" fill="var(--ink)"/></svg>`;
+ const rw=box.querySelector('#rootl').getBBox().width,rx=rw+12;box.querySelector('#rootd').setAttribute('cx',rx);box.querySelector('#rootd').setAttribute('cy',rootY);
+ box.querySelectorAll('path.root').forEach(p=>{const g=tops.find(x=>x.slug===p.dataset.to),tx=box.querySelector(SB?`.s[data-s="${CSS.escape(g.slug)}"] text`:`.g[data-g="${CSS.escape(g.slug)}"] text`),x2=tx.getBBox().x-10,xT=rx+22;p.setAttribute('d',!SB?`M${rx} ${rootY}C${(rx+x2)/2} ${rootY} ${(rx+x2)/2} ${g.y} ${x2} ${g.y}`:g.y===rootY?`M${rx} ${rootY}H${x2}`:`M${xT} ${rootY}V${g.y-8}Q${xT} ${g.y} ${xT+8} ${g.y}H${x2}`)});
+ box.querySelectorAll('path.sg').forEach(p=>{const g=VG.find(x=>x.slug===p.dataset.to),s=M.subs.find(x=>x.slug===p.dataset.from),tx=box.querySelector(`.g[data-g="${CSS.escape(g.slug)}"] text`),x2=tx.getBBox().x-10;const xT=XS+28;p.setAttribute('d',g.y===s.y?`M${XS} ${s.y}H${x2}`:`M${xT} ${s.y}V${g.y-8}Q${xT} ${g.y} ${xT+8} ${g.y}H${x2}`)});
+}
+const chev='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
+function drawAcc(){const a=$('#acc');if(!a)return;const gH=g=>`<details ${M.open.has(g.slug)?'open':''} data-g="${esc(g.slug)}"><summary><span class="t-card">${esc(g.label)}</span><span class="t-cap muted">${g.cs.length}</span>${chev}</summary>${PROFILABLE.includes(M.k)&&ENTS[g.slug]?`<button class="prow" data-p="${g.slug}"><span>${t('open')}</span><span aria-hidden="true">→</span></button>`:''}${g.cs.map(c=>{const d=c.pts==null?(3.5+Math.sqrt(cov(c))*1.1)*2:(4+Math.sqrt(c.pts)*1.1)*2;return `<button class="row" data-c="${c.id}"><i class="d" style="width:${d}px;height:${d}px;background:${c.pts==null?'transparent':isGP(c)?'var(--red)':'var(--ink)'};${c.pts==null?'box-shadow:inset 0 0 0 1px var(--ink)':''}"></i><span><span class="nm" style="display:block">${esc(c.n)}</span><span class="t-cap muted">${esc(c.b)}, ${esc(cty(c.c))}</span></span><span class="t-card">${c.pts??''}</span></button>`}).join('')}</details>`;
+ a.innerHTML=M.subs?M.subs.map(s=>`<details class="sd" ${M.sopen.has(s.slug)?'open':''} data-s="${esc(s.slug)}"><summary><span class="t-card">${esc(s.label)}</span><span class="t-cap muted">${s.gs.length}</span>${chev}</summary><div class="sub">${s.gs.map(gH).join('')}</div></details>`).join(''):M.groups.map(gH).join('');
+ a.querySelectorAll('details[data-g]').forEach(d=>d.addEventListener('toggle',e=>{e.stopPropagation();d.open?M.open.add(d.dataset.g):M.open.delete(d.dataset.g)}));
+ a.querySelectorAll('details[data-s]').forEach(d=>d.addEventListener('toggle',e=>{if(e.target!==d)return;d.open?M.sopen.add(d.dataset.s):M.sopen.delete(d.dataset.s)}))}
+
+/* 08 SHEET */
+let lastFocus=null;
+const xsvg='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
+function sumHTML(sm,fb){if(!sm)return `<p class="desc t-lead">${esc(fb)}</p>`;return `<div class="sum t-lead">${sm[FI()?1:0].split(/\n\n/).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`}
+function openSheet(id){const c=byId[id];if(!c)return go('home');if(!$('#sheet').classList.contains('on'))lastFocus=document.activeElement;
+ const cr=credits(c),others=[];
+ cr.forEach((e,i)=>[...(IDX[e.t]||[])].filter(x=>x!==c.id).forEach(x=>{let o=others.find(o=>o.id===x);if(!o){o={id:x,via:[],from:[]};others.push(o)}if(!o.via.includes(e.t))o.via.push(e.t);o.from.push(i)}));
+ const sh=$('#sheet');const gloss=a=>FI()?(SHOW_FI[a]||''):(['Guldägget','Gullblyanten','Vuoden Huiput'].includes(a)?SHOWS[a]:'');
+ sh.innerHTML=`<button class="x" id="xbtn" aria-label="${t('close')}">${xsvg}</button>
+ <p class="meta t-lead muted"><button class="u" data-p="${pslug(c.b)}">${esc(c.b)}</button>, ${esc(cty(c.c))}, ${when(c.d)} · ${esc(kindT(c.kind))}${c.v?'':' · '+t(c.kind==='Campaign'?'unverified':'verified')}</p>
+ <div class="tr"><h2 class="t-dm" id="ch">${esc(c.n)}</h2>${c.pts!=null?`<div class="pts"><div class="t-dm">${c.pts}</div><div class="t-cap muted">${t('awardpts')}</div></div>`:cov(c)?`<div class="pts"><div class="t-dm">${cov(c)}</div><div class="t-cap muted">${t('covlab')}</div></div>`:''}</div>
+ ${sumHTML(SUM[c.id],desc(c))}
+ <div class="links">${linksHTML(c.links)}<button class="u" id="onmap">${t('onmap')}</button></div>
+ <div class="cols" id="cols"><svg id="cv" aria-hidden="true"></svg>
+  <div><div class="colh t-cap muted">${t('credits')}</div>${cr.length?`<div class="list">${cr.map((e,i)=>`<div class="lrow" data-l="${i}"><button class="nmb" data-p="${pslug(e.t)}">${esc(e.t)}</button><span class="t-cap muted">${esc(role(e.role))}</span></div>`).join('')}</div>`:`<div class="empty t-cap muted">${t('nocred')}</div>`}</div>
+  <div><div class="colh t-cap muted">${t('others')}</div>${others.length?`<div class="list">${others.map((o,i)=>{const x=byId[o.id];return `<button class="rrow" data-r="${i}" data-c="${x.id}"><span><span class="nm">${esc(x.n)}</span><span class="t-cap muted">${esc(x.b)}, ${esc(cty(x.c))}</span></span><span class="r t-cap muted">${esc(t('via',o.via.join(', ')))}</span></button>`}).join('')}</div>`:`<div class="empty t-cap muted">${t('noother')}</div>`}</div>
+ </div>
+ <div class="block"><div class="t-cap muted">${t('recog')}</div><div class="rule">${c.aw.map(a=>`<div><b>${esc(a[0])} ${a[1]}</b><span class="t-cap muted">${esc(lvl(a[2]))}${a[3]?', '+esc(a[3]):''}${gloss(a[0])?'<br>'+esc(gloss(a[0])):''}</span></div>`).join('')}</div></div>
+ ${c.med.length?`<div class="block"><div class="t-cap muted">${t('coverage')}</div><div class="rule">${c.med.map(m=>`<div><b>${esc(m)}</b></div>`).join('')}</div></div>`:''}
+ <p class="src t-cap muted">${esc(t('src',c.v))}</p>`;
+ sh._o=others;sh.scrollTop=0;
+ $('#scrim').classList.add('on');sh.classList.add('on');sh.focus({preventScroll:true});
+ requestAnimationFrame(()=>requestAnimationFrame(drawCurves));setTimeout(drawCurves,480);
+ $('#xbtn').onclick=()=>closeSheet(true);
+ $('#onmap').onclick=()=>go(c.ag?`map-agency-at-${slug(c.ag)}`:`map-brand-at-${slug(c.b)}`);
+}
+function drawCurves(){const sh=$('#sheet'),box=$('#cols'),svg=$('#cv');if(!box||!svg||getComputedStyle(svg).display==='none')return;
+ const b=box.getBoundingClientRect();let p='';
+ (sh._o||[]).forEach((o,ri)=>{const R=box.querySelector(`[data-r="${ri}"]`).getBoundingClientRect();
+  o.from.forEach(li=>{const Lr=box.querySelector(`[data-l="${li}"]`).getBoundingClientRect();const x1=Lr.right-b.left+10,y1=Lr.top+Lr.height/2-b.top,x2=R.left-b.left-10,y2=R.top+R.height/2-b.top,m=(x1+x2)/2;p+=`<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/>`})});
+ svg.innerHTML=p}
+function closeSheet(nav){const sh=$('#sheet');if(!sh.classList.contains('on'))return;sh.classList.remove('on');$('#scrim').classList.remove('on');
+ if(nav&&/^#[cp]-/.test(location.hash))location.hash=base||'home';if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})}
+$('#scrim').addEventListener('click',()=>closeSheet(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))closeSheet(true)});
+$('#sheet').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p){go('p-'+p.dataset.p);return}const r=e.target.closest('[data-c]');if(r)go('c-'+r.dataset.c);const m=e.target.closest('[data-pm]');if(m)go(m.dataset.pm)});
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+function linksHTML(ls){return (ls||[]).map(([u,ty])=>`<span class="lkw"><a class="u" href="${esc(u)}" target="_blank" rel="noopener">${esc((t('lk')[ty])||ty)} ↗<span class="sr">${t('newtab')}</span></a> <span class="t-cap muted">${esc(host(u))}</span></span>`).join('')}
+function openProfile(sl){const e=ENTS[sl];if(!e)return go('home');const sh=$('#sheet');if(!sh.classList.contains('on'))lastFocus=document.activeElement;
+ const p=PROFILES[e.name],ty=typeOf(e),cs=[...e.cs].map(id=>byId[id]).sort((a,b)=>b.d.localeCompare(a.d));
+ const brands=[...new Set(cs.flatMap(c=>[c.b,...c.pt]))].filter(b=>b!==e.name);
+ const roles=[...e.roles].map(role);
+ const mapk=ty==='person'?(e.types.has('person')?'person':'talent'):ty==='production'?'production':ty==='agency'?'agency':ty==='partner'?(e.types.has('brand')?'brand':'partner'):'brand';
+ const facts=p?p.f.map(([k,v])=>[FI()?({Founded:'Perustettu',Founder:'Perustaja',Founders:'Perustajat',Owner:'Omistaja',Category:'Kategoria',HQ:'Pääkonttori',Base:'Kotipaikka',Nationality:'Kansallisuus',City:'Kaupunki',Group:'Konserni',Type:'Tyyppi',Transformed:'Uudistettu','Standalone since':'Itsenäinen vuodesta',Relaunched:'Uudelleenlanseeraus','Bottled in':'Pullotus'}[k]||k):k,k==='Category'&&FI()?(CAT_FI[CATN(v)]||v):v]):[];
+ if(p)facts.unshift([FI()?'Maa':'Country',cty(p.c)]);
+ sh.innerHTML=`<button class="x" id="xbtn" aria-label="${t('close')}">${xsvg}</button>
+ <p class="meta t-lead muted">${esc(t('kinds')[ty]||ty)}</p>
+ <div class="tr"><h2 class="t-dm" id="ch">${esc(e.name)}</h2><div class="pts"><div class="t-dm">${cs.length}</div><div class="t-cap muted">${t('ncamp',cs.length).replace(/^\d+ /,'')}</div></div></div>
+ ${sumHTML(BSUM[e.name],p?(FI()?p.fi:p.d):t('noprof'))}
+ <div class="links">${p?p.u.map(([u,ty2])=>`<a class="u" href="${esc(u)}" target="_blank" rel="noopener">${esc(t('lk')[ty2]||ty2)} ↗<span class="sr">${t('newtab')}</span></a>`).join(''):''}<button class="u" data-pm="map-${mapk}-at-${sl}">${t('showmap')}</button></div>
+ ${facts.length||roles.length?`<div class="block"><div class="t-cap muted">${facts.length?t('facts'):t('roles')}</div><div class="rule">${(facts.length?facts:roles.map(r=>['',r])).map(([k,v])=>`<div>${k?`<span class="t-cap muted">${esc(k)}</span>`:''}<b>${esc(v)}</b></div>`).join('')}</div></div>`:''}
+ ${facts.length&&roles.length?`<div class="block"><div class="t-cap muted">${t('roles')}</div><div class="rule">${[...new Set(roles)].map(r=>`<div><b>${esc(r)}</b></div>`).join('')}</div></div>`:''}
+ ${brands.length?`<div class="block"><div class="t-cap muted">${t('connects')}</div><div class="bchips" style="margin:14px 0 0">${brands.map(b=>`<button class="pill" data-p="${pslug(b)}">${esc(b)}</button>`).join('')}</div></div>`:''}
+ <div class="block"><div class="t-cap muted">${t('involved')}</div><div class="list" style="margin-top:10px">${cs.map(c=>`<button class="rrow" data-c="${c.id}"><span><span class="nm">${esc(c.n)}</span><span class="t-cap muted">${esc(c.b)}, ${when(c.d)}</span></span><span class="r t-cap muted">${esc(kindT(c.kind))}${c.pts!=null?' · '+c.pts:''}</span></button>`).join('')}</div></div>`;
+ sh._o=[];sh.scrollTop=0;$('#scrim').classList.add('on');sh.classList.add('on');sh.focus({preventScroll:true});
+ $('#xbtn').onclick=()=>closeSheet(true)}
+
+/* 09 BRANDS */
+function renderBrands(){const g=groupsFor('brand');
+ $('#v-brands').innerHTML=`<div class="bar"><a class="pill" href="#home">${t('back')}</a><button class="t-nav u" id="rnd">${t('random')}</button></div>
+ <h2 class="t-display ptitle" id="brandh">${t('brandsT')}</h2><p class="t-lead muted" style="margin:16px 0 0">${t('brandsL',g.length)}</p>
+ <div class="bchips">${g.map(x=>`<button class="pill l" data-b="${esc(x.slug)}">${esc(x.name)} <span class="sub">${CC[x.cs[0].c]}${x.cs.length>1?' · '+x.cs.length:''}</span></button>`).join('')}</div>`}
+$('#v-brands').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){go(ENTS[b.dataset.b]?'p-'+b.dataset.b:'map-brand-at-'+b.dataset.b);return}if(e.target.id==='rnd'){const w=DATA.flatMap(c=>Array(1+credits(c).length).fill(c.id));go('c-'+w[Math.floor(Math.random()*w.length)])}});
+
+/* 10 TABLE */
+let sortK='pts',sortD=-1,ctry='All',kf='all';
+const COLS=[['b',12.7],['n',25.1],['ag',20.5],['c',9.1],['d',6.1],['aw',21.3],['pts',5.2]];
+function renderTable(){
+ let rows=DATA.filter(c=>(ctry==='All'||c.c===ctry)&&(kf==='all'||(kf==='aw'?c.pts!=null:c.pts==null)));
+ const val=(c,k)=>k==='aw'?(top(c)?LV[top(c)[2]]:-1):k==='pts'?(c.pts??-1):k==='c'?cty(c.c):String(c[k]);
+ rows.sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);return (typeof x==='number'?x-y:x.localeCompare(y,L,{sensitivity:'base'}))*sortD});
+ const lab=t('cols');
+ $('#v-campaigns').innerHTML=`<h2 class="t-dm" id="camph" style="margin:34px 0 0">${t('campT')}</h2>
+ <div class="ctry" role="group" aria-label="${t('country')}">${['All','Sweden','Norway','Finland','Denmark'].map(x=>`<button class="pill chip${x===ctry?' on':''}" aria-pressed="${x===ctry}" data-ct="${x}">${x==='All'?t('all'):cty(x)}</button>`).join('')}</div>
+ <div class="kchips" role="group">${[['all','kindAll'],['aw','kindAw'],['mo','kindMo']].map(([v,k])=>`<button class="pill chip${kf===v?' on':''}" aria-pressed="${kf===v}" data-kf="${v}">${t(k)}</button>`).join('')}</div>
+ <table class="tbl"><caption class="sr">${t('tcap',rows.length)}</caption><colgroup>${COLS.map(c=>`<col style="width:${c[1]}%">`).join('')}</colgroup>
+ <thead><tr>${COLS.map(([k],i)=>`<th class="${k==='pts'?'num':''}" ${sortK===k?`aria-sort="${sortD>0?'ascending':'descending'}"`:''}><button class="${sortK===k?'on':''}" data-s="${k}">${lab[i]}${sortK===k?(sortD>0?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead>
+ <tbody>${rows.map(c=>{const tp=top(c);return `<tr data-c="${c.id}" tabindex="0"><td data-l="${lab[0]}">${esc(c.b)}</td><td data-l="${lab[1]}" title="${esc(c.n)}">${esc(c.n)}</td><td data-l="${lab[2]}" title="${esc(c.ags.join(', '))}">${esc(c.ags.join(', '))}</td><td data-l="${lab[3]}">${esc(cty(c.c))}</td><td data-l="${lab[4]}">${c.d.slice(0,4)}</td><td data-l="${lab[5]}">${tp?esc(tp[0]+', '+lvl(tp[2])):`<span class="muted">${esc(kindT(c.kind))}</span>`}</td><td data-l="${lab[6]}" class="num">${c.pts??''}</td></tr>`}).join('')}</tbody></table>
+ <p class="t-cap muted" style="margin:0 0 60px">${t('tnote')}</p>`}
+$('#v-campaigns').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortD=sortK===k?-sortD:(k==='pts'||k==='aw'?-1:1);sortK=k;renderTable();return}
+ const ct=e.target.closest('[data-ct]');if(ct){ctry=ct.dataset.ct;renderTable();return}
+ const kk=e.target.closest('[data-kf]');if(kk){kf=kk.dataset.kf;renderTable();return}const r=e.target.closest('tr[data-c]');if(r)go('c-'+r.dataset.c)});
+$('#v-campaigns').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-c]');if(r&&e.key==='Enter')go('c-'+r.dataset.c)});
+
+/* 11 ABOUT */
+function renderAbout(){$('#v-about').innerHTML=`<h2 class="t-display" id="abouth">${t('aboutT')}</h2><div class="prose">${t('about')}</div>`}
+
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(view==='v-sun'){fitSun();$('#sunh-m').classList.toggle('sr',!mobile())}if(view==='v-map')drawTree();if($('#sheet').classList.contains('on'))drawCurves()},120)});
+applyLang();
+route();
+}
+</script>
+</body>
+</html>

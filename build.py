@@ -38,7 +38,7 @@ PAGES = {
         'It’s how I study marketing: what worked, why, and who made it.',
         'It’s open to everyone who loves good marketing.',
         'Still growing. Send me your favourite campaign.'],
-        button=('Open the map →', 'https://nordic-campaign-atlas.netlify.app/#map-production'),
+        button=('Open the map →', 'atlas/#map-production'),
         big='Good marketing deserves a map.'),
     'photographing': dict(title='Film photography', label='', sticker='film', sw=300, top=0, p=[
         'I’ve shot film for almost ten years, and my film camera is always ready to go.',

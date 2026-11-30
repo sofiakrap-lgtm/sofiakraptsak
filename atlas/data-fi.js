@@ -1,0 +1,52 @@
+/* Finnish content for the Atlas. Names of campaigns, brands, people and award shows stay in their original form. */
+const DESC_FI={
+"se-001":"Viisi lyhytelokuvaa, joissa IKEAn hintalappu kertoo elämänmuutoksen tarinan näyttämättä itse tuotetta.",
+"se-004":"Pressbyrånin logolla nostetaan vangitut toimittajat lukijoiden eteen yhdessä Toimittajat ilman rajoja -järjestön kanssa.",
+"se-005":"Kioskiketju nojaa oman nimensä sanaan press ja tukee riippumatonta journalismia.",
+"se-007":"Hampuriaisketjun omaan nimeen rakennettu kuunnelma.",
+"se-009":"Ulkomainoskampanja johdonmukaisuudesta.",
+"se-011":"Digitaalinen koe, jolla osoitetaan, että hyvin tehdyt vaatteet kestävät trendejä pidempään.",
+"se-013":"Ääniteos, joka rakentuu rakastetun ruotsalaisen joululaulun ympärille.",
+"se-014":"EX90-mallin elokuvatyö, joka palkittiin toteutuksestaan.",
+"se-016":"Ruokaostokset ICAsta tuovat alennusta asuntolainaan.",
+"se-018":"Festivaalipassi, joka on kytketty elinluovutukseen.",
+"se-019":"Välipala tuulipuiston sisällä kasvatetusta merilevästä.",
+"se-020":"Brändikampanja, jonka mukaan ihmiset tarvitsevat lisää halpakauppoja.",
+"se-021":"Näkkileipäbrändin integroitu kampanja.",
+"se-022":"Ruotsia tarjotaan luontoreseptinä hyvinvointiin.",
+"se-026":"Radio ja printti, jotka rakentuvat yhteen lupaukseen: nopeuteen.",
+"se-027":"Kengät, jotka on tehty karkkiautoista.",
+"se-028":"Islantilaiset tulivuoret purkautuvat Bloody Marynä chilivodkan lanseerauksessa.",
+"se-029":"Avaruusohjelma, joka ei koskaan lähde maasta: Kuun vetovoima muutetaan vuorovesienergiaksi Färsaarilla.",
+"no-001":"Lyhyitä kohtauksia arjesta vaikeat hetket mukaan lukien, ja IKEAn tuotteet ovat vain läsnä.",
+"no-002":"Luteiden saastuttama hotellisänky sijoitettiin Oslon lentoasemalle muistuttamaan matkailijoita tarkistamaan sänkynsä.",
+"no-003":"Jatko-osa: sänkytarkastukset käytännössä.",
+"no-004":"Bussimatkailun aktivointi.",
+"no-005":"Takkisäilytys lämpimään matkaaville.",
+"no-006":"Satiirinen datakampanja, jolla on oma superkonna.",
+"no-007":"Teleoperaattori suosittelee tyhmää puhelinta.",
+"no-009":"Alkoholittoman oluen integroitu kampanja.",
+"no-011":"Makeisbrändi kampanjoi kolmen päivän viikonlopun puolesta.",
+"no-012":"Lyhytelokuva perinnöstä.",
+"no-013":"Mustan humoristinen jouluelokuva, jossa Petteri Punakuono pääsee vihdoin mukaan porojen leikkeihin.",
+"fi-001":"Helsinki kutsui yhden ihmisen, Pamela Andersonin, ottamaan takaisin suomalaisen sukunimensä lyhytelokuvalla ja mainostauluilla hänen kotinsa lähellä Kanadassa.",
+"fi-002":"Surrealistinen valokuvasarja, joka rakentaa uuden alabrändin identiteetin.",
+"fi-003":"Alko kartoittaa paikallisia juomamakuja eri puolilla Suomea ja näyttää oman asiantuntemuksensa.",
+"fi-004":"Uusi logo, Aino-kirjasintyyppi ja tulenkeltainen brändiväri.",
+"fi-005":"Armahdus kopiopeleille.",
+"fi-006":"Clash Royalen integroitu kampanja.",
+"fi-008":"PR-tempauksena maku, jonka innoittajana on 9 voltin pariston nuoleminen.",
+"dk-001":"Lando Norris ajoi Silverstonen kierroksen täysikokoisella, ajettavalla LEGO Technic McLaren P1:llä, joka oli rakennettu 342 817 palasta.",
+"dk-002":"Koomikko Finn Nørbygaard palaa ja tapaa somepersoona Ansjosenin, kun kolme uutta makua lanseerataan.",
+"dk-003":"EM 2024 -kappale, joka toi Saksan jalkapallojuhlan tanskalaisfanien kotiin.",
+"dk-004":"Lämpökarttaan perustuva mediaidea, joka piti turvallisuusviestit festivaalikävijöiden edessä.",
+"dk-005":"Kööpenhamina-aiheinen työ IKEA Tanskalle.",
+"dk-006":"Tanskalainen kampanja Marabou-suklaalle."
+};
+const ROLE_FI={"Agency":"Toimisto","Agency network":"Toimistoverkosto","Production company":"Tuotantoyhtiö","Partner brand":"Kumppanibrändi",
+"Creative Director":"Luova johtaja","Art Director":"AD","Copywriter":"Copywriter","Director":"Ohjaaja","Photographer":"Valokuvaaja","Music":"Musiikki","Creative":"Suunnittelija",
+"Director of Photography":"Kuvaaja","Actor":"Näyttelijä","Stylist":"Stylisti","Lead Designer":"Pääsuunnittelija","Driver":"Kuljettaja","Comedian":"Koomikko","Creator":"Sisällöntuottaja","Support":"Tuki","Client":"Asiakas"};
+const SHOW_FI={"Guldägget":"Ruotsin Kultamuna-palkinnot","Gullblyanten":"Norjan Kultakynä-palkinnot","Vuoden Huiput":"Grafian Vuoden Huiput"};
+const LEVEL_FI={"Grand Prix":"Grand Prix","Gold":"Kulta","Silver":"Hopea","Bronze":"Pronssi","Shortlist":"Shortlist","Diploma":"Diplomi","Award":"Voittaja"};
+const COUNTRY_FI={"Sweden":"Ruotsi","Norway":"Norja","Finland":"Suomi","Denmark":"Tanska","Iceland":"Islanti"};
+const CH_FI={"Film":"Elokuva","OOH":"Ulkomainonta","Print":"Printti","Activation":"Aktivointi","Audio":"Ääni","Digital":"Digitaalinen","Integrated":"Integroitu","PR":"PR","Product":"Tuote","Photography":"Valokuvaus","Identity":"Identiteetti","Social":"Some"};
