@@ -49,6 +49,9 @@ img{max-width:100%;display:block}
 .gallery .col{display:flex;flex-direction:column;gap:16px}
 .gallery img{width:100%;height:auto;border-radius:4px;background:#dcdcd2}
 .videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:32px 64px;max-width:1440px;margin:0 auto}
+.videos .feature{grid-column:1/-1;margin:0}
+.videos .feature video{aspect-ratio:16/9}
+.videos figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .videos video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#000}
 
 /* big line + footer */

@@ -107,10 +107,12 @@ def gallery(key):
 
 
 def videos(n):
+    feat = ('<figure class="feature"><video src="video/promo.mp4" poster="video/promo.jpg" controls playsinline preload="metadata"></video>'
+            '<figcaption>Promo 1.0. AI video with sound, click to play.</figcaption></figure>')
     items = ''.join(
         f'<video src="video/v{i}.mp4" poster="video/v{i}.jpg" muted loop playsinline autoplay preload="metadata"></video>'
         for i in range(1, n + 1))
-    return f'<section class="videos">{items}</section>\n'
+    return f'<section class="videos">{feat}{items}</section>\n'
 
 
 def page(key, d):
