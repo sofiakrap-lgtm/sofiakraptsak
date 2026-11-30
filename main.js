@@ -5,6 +5,7 @@
   if (knife && toast) {
     const hero = knife.parentElement;
     let sx = 0, sy = 0, dx = 0, dy = 0, dragging = false, done = false;
+    const z = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
 
     const place = () => { knife.style.translate = `${dx}px ${dy}px`; };
     const overlap = () => {
@@ -15,11 +16,11 @@
 
     knife.addEventListener('pointerdown', e => {
       dragging = true; knife.setPointerCapture(e.pointerId);
-      sx = e.clientX - dx; sy = e.clientY - dy; knife.classList.add('drag');
+      sx = e.clientX / z() - dx; sy = e.clientY / z() - dy; knife.classList.add('drag');
     });
     knife.addEventListener('pointermove', e => {
       if (!dragging) return;
-      dx = e.clientX - sx; dy = e.clientY - sy; place();
+      dx = e.clientX / z() - sx; dy = e.clientY / z() - sy; place();
       toast.classList.toggle('hit', overlap());
     });
     const end = () => {
@@ -30,7 +31,7 @@
         const r = toast.getBoundingClientRect(), h = hero.getBoundingClientRect();
         const b = document.createElement('div');
         b.className = 'butter';
-        b.style.cssText = `left:${r.left - h.left + r.width * .3}px;top:${r.top - h.top + r.height * .32}px;width:${r.width * .4}px;height:${r.height * .26}px`;
+        const k = z(); b.style.cssText = `left:${(r.left - h.left) / k + r.width / k * .3}px;top:${(r.top - h.top) / k + r.height / k * .32}px;width:${r.width / k * .4}px;height:${r.height / k * .26}px`;
         hero.appendChild(b);
         text.textContent = 'Perfect. Snack time, then have a look around.';
       }
