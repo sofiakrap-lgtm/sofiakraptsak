@@ -86,4 +86,4 @@ main{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-@media (min-width:901px){html{zoom:.65}body{min-height:calc(100svh / .65)}.hero{min-height:calc((100svh / .65) - 140px)}}
+@media (min-width:901px){html{zoom:.65}.hero{justify-content:center;padding-top:0;padding-bottom:0}.toast{top:calc(50% - 230px)}.knife{top:calc(50% + 76px)}body{min-height:calc(100svh / .65)}.hero{min-height:calc((100svh / .65) - 140px)}}
