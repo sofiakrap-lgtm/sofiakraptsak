@@ -30,7 +30,7 @@ PAGES = {
         'I adapt every image to the brand’s own style, so it fits next to real photos.',
         'It lets me test a campaign idea visually before anything is shot.',
         'Over the past year I’ve tried out different AI models for visual concepts. It started as a hobby.',
-        'Now I know which model to use for which job, so the tokens go as far as possible and the result still looks good.'],
+        'Now I know which model to use for which job, so I use tokens effectively.'],
         gallery='ai', big='AI is a tool. The taste comes from me.'),
     'ai-video': dict(title='AI video', label='', sticker='car', sw=340, top=0, p=[
         'I make short AI videos for ads, social media and campaign concepts.',
