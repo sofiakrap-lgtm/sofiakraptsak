@@ -55,6 +55,10 @@ main{flex:1}
 .videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:32px 64px;max-width:1440px;margin:0 auto}
 .videos .feature{grid-column:1/-1;margin:0}
 .videos .feature video{aspect-ratio:16/9}
+.vwrap{position:relative}
+.sound{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(29,29,27,.78);color:#FBFEFD;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.sound:hover{background:#1D1D1B}
+.sound .on{display:none}.sound[aria-pressed=true] .on{display:inline}.sound[aria-pressed=true] .off{display:none}
 .videos figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .videos video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#000}
 

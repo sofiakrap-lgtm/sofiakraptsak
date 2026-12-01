@@ -51,10 +51,26 @@
     knife.addEventListener('pointercancel', end);
   }
 
+  const promo = document.getElementById('promo'), snd = document.getElementById('sound');
+  if (promo && snd) {
+    snd.addEventListener('click', () => {
+      promo.muted = !promo.muted;
+      if (!promo.muted) { promo.currentTime = 0; promo.play().catch(() => {}); }
+      snd.setAttribute('aria-pressed', String(!promo.muted));
+      snd.querySelector('span').textContent = promo.muted ? 'Sound off' : 'Sound on';
+    });
+  }
+
   // play videos only when visible
   const vids = document.querySelectorAll('.videos video');
   if (vids.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 });
+    let started = false;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (!e.isIntersecting) { v.pause(); return; }
+      if (v.id === 'promo' && !started) { started = true; setTimeout(() => v.play().catch(() => {}), 2000); }
+      else v.play().catch(() => {});
+    }), { threshold: .2 });
     vids.forEach(v => io.observe(v));
   }
 }

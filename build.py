@@ -112,8 +112,13 @@ def gallery(key):
 
 
 def videos(n):
-    feat = ('<figure class="feature"><video src="video/promo.mp4" poster="video/promo.jpg" controls playsinline preload="metadata"></video>'
-            '<figcaption>Promo 1.0. AI video with sound, click to play.</figcaption></figure>')
+    feat = ('<figure class="feature"><div class="vwrap"><video id="promo" src="video/promo.mp4" poster="video/promo.jpg" muted loop playsinline preload="metadata"></video>'
+            '<button class="sound" id="sound" type="button" aria-pressed="false">'
+            '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>'
+            '<path class="off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+            '<path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+            '<span>Sound off</span></button></div>'
+            '<figcaption>Promo 1.0. AI video for Myrak.</figcaption></figure>')
     items = ''.join(
         f'<video src="video/v{i}.mp4" poster="video/v{i}.jpg" muted loop playsinline autoplay preload="metadata"></video>'
         for i in range(1, n + 1))
