@@ -16,10 +16,10 @@ PAGES = {
     'fintage': dict(title='Founder, 2020 to 2024', label='Young Company of the Year 2021', sticker='fintage',
         sw=560, top=40, p=[
         'My first brand. I started it at 14 and did all the marketing myself.',
-        'I built the audience before the store: my recycling blog grew to 5,000 followers in its first year, so people were already waiting when we launched.',
+        'I built the audience before the store: my blog grew to 4,000 followers in its first year, so people were already waiting when we launched.',
         'I designed the logo, the packaging, the online store and the product photos, and ran the socials.',
-        'I planned the opening of our store in Helsinki. Dozens of people queued outside on day one.',
-        'Fintage was named Young Company of the Year 2021. It still runs under new founders, with the logo I designed.'],
+        'I also planned the opening of our store in Helsinki.',
+        'Fintage was named Young Company of the Year 2021. It still runs under new founders.'],
         gallery='fintage', big='Built the audience first, then the store.'),
     'resella': dict(title='Co-founder and CEO', label='', sticker='resella', sw=130, top=0, p=[
         'I’m the co-founder and CEO, and I own the brand: visual identity, mascots, website and marketing.',
