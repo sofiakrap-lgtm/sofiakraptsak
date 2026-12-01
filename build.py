@@ -77,6 +77,7 @@ def head(title):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={VER}">
+<script>(function(){{var d=document.documentElement;function f(){{var w=d.clientWidth||innerWidth;d.style.setProperty('--z',w>900?w/1440:1)}}f();addEventListener('resize',f)}})()</script>
 </head>
 <body>
 '''
@@ -102,11 +103,21 @@ FOOT = f'''<footer class="foot"><span>© 2026 Sofia Kraptsak</span><span>Instagr
 '''
 
 
+CAP = json.load(open('captions.json', encoding='utf-8'))
+
+
+def bar(k):
+    if k not in CAP:
+        return ''
+    t, y = CAP[k]
+    return f'<div class="bar"><span>{esc(t)}</span><span>{esc(y)}</span></div>'
+
+
 def gallery(key):
     cols = []
     for col in A[key]:
         imgs = ''.join(
-            f'<img src="img/{n}" width="{w}" height="{h}" loading="lazy" alt="">' for n, w, h in col)
+            f'<figure class="item"><img src="img/{n}" width="{w}" height="{h}" loading="lazy" alt="">{bar(n)}</figure>' for n, w, h in col)
         cols.append(f'<div class="col">{imgs}</div>')
     return f'<section class="gallery">{"".join(cols)}</section>\n'
 
@@ -117,15 +128,32 @@ def videos(n):
             '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>'
             '<path class="off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
             '<path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
-            '<span>Sound off</span></button></div>'
+            '<span>Sound off</span></button>' + bar('video/promo.mp4') + '</div>'
             '<figcaption>Promo 1.0. AI video for Myrak.</figcaption></figure>')
     items = ''.join(
-        f'<video src="video/v{i}.mp4" poster="video/v{i}.jpg" muted loop playsinline autoplay preload="metadata"></video>'
+        f'<div class="item"><video src="video/v{i}.mp4" poster="video/v{i}.jpg" muted loop playsinline autoplay preload="metadata"></video>{bar(f"video/v{i}.mp4")}</div>'
         for i in range(1, n + 1))
     return f'<section class="videos">{feat}{items}</section>\n'
 
 
+TW = {'fintage': 646, 'resella': 802}
+
+
+def contacts(d):
+    body = f'''<main>
+<section class="panel rust contact">
+  <div class="txt"><div class="labels"><span>Contacts</span><span>{esc(d["label"])}</span></div>
+  <p>{esc(d["p"][0])}</p><p>Email: <a href="mailto:info@resella.fi">info@resella.fi</a></p><p>{esc(d["p"][1])}</p></div>
+</section>
+<section class="bigline"><p>{d["big"]}</p></section>
+</main>
+'''
+    return head('Contacts · Sofia Kraptsak') + topbar('contacts') + body + FOOT
+
+
 def page(key, d):
+    if key == 'contacts':
+        return contacts(d)
     s = ''
     if d.get('sticker'):
         p, w, h = A['stickers'][d['sticker']]
@@ -138,7 +166,7 @@ def page(key, d):
         btn = f'<a class="pill dark big" href="{u}">{esc(t)}</a>'
     paras = ''.join(f'<p>{esc(x)}</p>' for x in d['p'])
     body = f'''<main>
-<section class="panel">
+<section class="panel" style="--tw:{TW.get(key, 560)}px">
   <div class="txt"><h1>{esc(d["title"])}</h1>{paras}{btn}</div>
   <div class="side">{label}{s}</div>
 </section>
@@ -158,12 +186,11 @@ def about():
     body = f'''<main>
 <section class="panel rust">
   <img class="portrait" src="img/profile.jpg" alt="Sofia Kraptsak">
-  <div class="txt"><div class="labels"><span>{esc(l1)}</span><span>{esc(l2)}</span></div>{paras}</div>
+  <div class="txt">{paras}</div>
 </section>
-<section class="bigline"><p>{esc(ABOUT["big"])}</p></section>
 </main>
 '''
-    return head('About · Sofia Kraptsak') + topbar(None) + body + FOOT
+    return head('About · Sofia Kraptsak') + topbar(None, nav=False) + body + FOOT
 
 
 def home():
