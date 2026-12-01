@@ -105,7 +105,8 @@ FOOT = f'''<footer class="foot"><span>© 2026 Sofia Kraptsak</span><span><a href
 CAP = json.load(open('captions.json', encoding='utf-8'))
 
 
-def bar(k):
+def bar(k, page=''):
+    k = f'{page}:{k}' if f'{page}:{k}' in CAP else k
     if k not in CAP:
         return ''
     t, y = CAP[k]
@@ -116,7 +117,7 @@ def gallery(key):
     cols = []
     for col in A[key]:
         imgs = ''.join(
-            f'<figure class="item"><img src="img/{n}" width="{w}" height="{h}" loading="lazy" alt="">{bar(n)}</figure>' for n, w, h in col)
+            f'<figure class="item"><img src="img/{n}" width="{w}" height="{h}" loading="lazy" alt="">{bar(n, key)}</figure>' for n, w, h in col)
         cols.append(f'<div class="col">{imgs}</div>')
     return f'<section class="gallery">{"".join(cols)}</section>\n'
 
