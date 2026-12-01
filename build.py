@@ -172,11 +172,16 @@ def page(key, d):
   <div class="side">{label}{s}</div>
 </section>
 '''
+    big = f'<section class="bigline"><p>{d["big"]}</p></section>\n'
+    if key == 'resella':
+        body += big
     if d.get('gallery'):
         body += gallery(d['gallery'])
     if d.get('videos'):
         body += videos(d['videos'])
-    body += f'<section class="bigline"><p>{d["big"]}</p></section>\n</main>\n'
+    if key != 'resella':
+        body += big
+    body += '</main>\n'
     name = dict(NAV).get(key, 'Contacts')
     return head(f'{name} · Sofia Kraptsak') + topbar(key) + body + FOOT
 
