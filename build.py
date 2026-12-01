@@ -34,13 +34,12 @@ PAGES = {
         gallery='ai', big='AI is a tool. The taste comes from me.'),
     'ai-video': dict(title='AI video', label='', sticker='car', sw=340, top=0, p=[
         'I make short AI videos for ads, social media and campaign concepts.',
-        'Each clip is styled to fit the brand, next to real photos and footage.',
-        'Short, simple and made to stop the scroll.'],
+        'Each clip is styled to fit the brand, next to real photos and footage.'],
         videos=4, big='Moving pictures, made with AI.'),
     'campaigns-map': dict(title='Browse Nordic branding campaigns, all in one place', label='', sticker='map', sw=280, top=20, p=[
         'Nordic Campaign Atlas is a map of Nordic brand campaigns and the people who made them.',
         'I started it out of my own interest. Together the campaigns draw the big picture of what branding looks like here in the Nordics, and who the makers are.',
-        'Still growing. Send me your favourite campaign.'],
+        'Still growing.'],
         button=('Open the map →', 'atlas/#home'),
         big='Get inspired by the pioneers.'),
     'photographing': dict(title='Film photography', label='', sticker='film', sw=300, top=0, p=[
