@@ -116,3 +116,9 @@ main{flex:1}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{text-decoration:underline}
 
 .bar span:last-child{white-space:nowrap}
+
+.promo-row{display:grid;grid-template-columns:minmax(0,882fr) minmax(0,390fr);gap:40px;align-items:start}
+.promo-row figure{margin:0}
+.promo-txt h2{font-size:clamp(36px,4.4vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:0 0 20px}
+.promo-txt p{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.02em}
+@media (max-width:900px){.promo-row{grid-template-columns:minmax(0,1fr);gap:20px}.promo-txt h2{font-size:32px;margin-bottom:12px}.promo-txt p{font-size:18px}}
