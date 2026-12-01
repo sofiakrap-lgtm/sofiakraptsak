@@ -126,4 +126,4 @@ main{flex:1}
 .contact .dots{width:100%;height:auto}
 @media (max-width:900px){.contact .dots{width:60%;max-width:240px}}
 
-.contact .txt h1{color:var(--white)}
+.contact .txt h1{color:var(--beige)}
