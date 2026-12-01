@@ -193,7 +193,7 @@ def about():
 </section>
 </main>
 '''
-    return head('About · Sofia Kraptsak') + topbar(None, nav=False) + body + FOOT
+    return head('About · Sofia Kraptsak') + topbar(None) + body + FOOT
 
 
 def home():
@@ -208,7 +208,7 @@ def home():
 </section>
 </main>
 '''
-    return head('Sofia Kraptsak') + topbar(None, nav=False) + body + FOOT
+    return head('Sofia Kraptsak') + topbar(None) + body + FOOT
 
 
 def build():
