@@ -90,7 +90,7 @@ def topbar(active=None, nav=True):
             f'<a class="pill{" on" if k == active else ""}" href="{k}.html">{esc(n)}</a>' for k, n in NAV)
     c = ' on' if active == 'contacts' else ''
     return f'''<header class="top">
-  <a class="me" href="about.html"><img src="img/profile.jpg" alt="" width="44" height="44"><span>Sofia Kraptsak</span></a>
+  <a class="me" href="index.html"><img src="img/profile.jpg" alt="" width="44" height="44"><span>Sofia Kraptsak</span></a>
   <nav>{links}<a class="pill dark{c}" href="contacts.html">Contacts</a></nav>
 </header>
 '''
