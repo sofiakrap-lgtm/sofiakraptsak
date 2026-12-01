@@ -30,7 +30,9 @@ PAGES = {
     'ai-photo': dict(title='AI photo', label='', sticker='ai', sw=340, top=0, p=[
         'I create AI images for concepts, campaigns and social media.',
         'I adapt every image to the brand’s own style, so it fits next to real photos.',
-        'It lets me test a campaign idea visually before anything is shot.'],
+        'It lets me test a campaign idea visually before anything is shot.',
+        'Over the past year I’ve tried out different AI models for visual concepts. It started as a hobby.',
+        'Now I know which model to use for which job, so the tokens go as far as possible and the result still looks good.'],
         gallery='ai', big='AI is a tool. The taste comes from me.'),
     'ai-video': dict(title='AI video', label='', sticker='ai', sw=340, top=0, p=[
         'I make short AI videos for ads, social media and campaign concepts.',
@@ -117,7 +119,7 @@ def gallery(key):
     cols = []
     for col in A[key]:
         imgs = ''.join(
-            f'<figure class="item"><img src="img/{n}" width="{w}" height="{h}" loading="lazy" alt="">{bar(n, key)}</figure>' for n, w, h in col)
+            f'<figure class="item"><img src="img/{n}" width="{w}" height="{h}" loading="lazy" alt="">{bar(n, key) if key != 'ai' else ''}</figure>' for n, w, h in col)
         cols.append(f'<div class="col">{imgs}</div>')
     return f'<section class="gallery">{"".join(cols)}</section>\n'
 
