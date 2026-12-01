@@ -40,9 +40,7 @@
         b.style.cssText = `width:${bw}px;left:${(r.left - h.left) / k + r.width / k / 2 - bw / 2}px;top:${(r.top - h.top) / k + r.height / k * .28}px`;
         hero.appendChild(b);
         text.textContent = 'Perfect. Snack time, then have a look around.';
-        fetch(`${API}/hit/${KEY}`).then(r => r.ok ? r.json() : null).then(d => {
-          if (d && d.value) text.textContent = `Perfect. You’re toast number ${fmt(d.value)}. Snack time, then have a look around.`;
-        }).catch(() => {});
+        fetch(`${API}/hit/${KEY}`).catch(() => {});
       }
       dx = 0; dy = 0; knife.style.transition = 'translate .4s'; place();
       setTimeout(() => { knife.style.transition = ''; }, 400);
