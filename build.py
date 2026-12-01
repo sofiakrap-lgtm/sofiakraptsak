@@ -39,10 +39,9 @@ PAGES = {
         'Each clip is styled to fit the brand, next to real photos and footage.',
         'Short, simple and made to stop the scroll.'],
         videos=4, big='Moving pictures, made with AI.'),
-    'campaigns-map': dict(title='Nordic Campaign Atlas', label='', sticker='map', sw=280, top=20, p=[
-        'I collect the best Nordic brand campaigns and the people behind them into one map.',
-        'It’s how I study marketing: what worked, why, and who made it.',
-        'It’s open to everyone who loves good marketing.',
+    'campaigns-map': dict(title='Browse Nordic branding campaigns, all in one place', label='', sticker='map', sw=280, top=20, p=[
+        'Nordic Campaign Atlas is a map of Nordic brand campaigns and the people who made them.',
+        'I started it out of my own interest. Together the campaigns draw the big picture of what branding looks like here in the Nordics, and who the makers are.',
         'Still growing. Send me your favourite campaign.'],
         button=('Open the map →', 'atlas/#home'),
         big='Good marketing deserves a map.'),
