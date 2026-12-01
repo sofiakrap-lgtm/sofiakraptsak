@@ -210,7 +210,7 @@ def home():
 </section>
 </main>
 '''
-    return head('Sofia Kraptsak') + topbar(None) + body + FOOT
+    return head('Sofia Kraptsak') + topbar(None, nav=False) + body + FOOT
 
 
 def build():

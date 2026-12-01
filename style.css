@@ -82,9 +82,9 @@ main{flex:1}
   .gallery .col{gap:10px}
   .videos{grid-template-columns:minmax(0,1fr);padding:16px}
   .bigline{padding:72px 16px}
-  .hero{padding:40px 16px 220px}
-  .toast{width:130px;left:6%;top:auto;bottom:40px}
-  .knife{width:190px;left:auto;right:4%;top:auto;bottom:56px}
+  .hero{padding:64px 16px 150px;min-height:0}
+  .toast{width:130px;left:4%;top:auto;bottom:24px}
+  .knife{width:190px;left:auto;right:3%;top:8px;bottom:auto}
 }
 @media (max-width:560px){
   .gallery{grid-template-columns:minmax(0,1fr)}
