@@ -10,7 +10,7 @@ esc = html.escape
 NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('ai-photo', 'AI photo'),
        ('ai-video', 'AI video'), ('photographing', 'Photographing'), ('campaigns-map', 'Campaigns map')]
 
-STICK = {'fintage': (784, 201, 560, 0), 'resella': (1080, 146, 97, 6), 'ai-photo': (895, 130, 334, 0), 'ai-video': (895, 82, 334, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
+STICK = {'fintage': (784, 201, 560, 0), 'resella': (980, 110, 280, 0), 'ai-photo': (895, 130, 334, 0), 'ai-video': (895, 82, 334, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
 
 PAGES = {
     'fintage': dict(title='Founder, 2020 to 2024', label='Young Company of the Year 2021', sticker='fintage',
