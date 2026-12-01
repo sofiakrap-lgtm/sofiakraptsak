@@ -44,7 +44,7 @@ PAGES = {
         'I started it out of my own interest. Together the campaigns draw the big picture of what branding looks like here in the Nordics, and who the makers are.',
         'Still growing. Send me your favourite campaign.'],
         button=('Open the map →', 'atlas/#home'),
-        big='Good marketing deserves a map.'),
+        big='Get inspired by the pioneers.'),
     'photographing': dict(title='Film photography', label='', sticker='film', sw=300, top=0, p=[
         'I’ve shot film for almost ten years, and my film camera is always ready to go.',
         'I’ve tested different film stocks and know which look fits which mood.',
