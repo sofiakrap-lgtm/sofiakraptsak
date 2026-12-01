@@ -17,6 +17,7 @@ img{max-width:100%;display:block}
 .pill.dark:hover{background:#3a3a37}
 .top .pill.dark{min-height:47px;padding:0 24px;font-weight:500;letter-spacing:0}
 .pill.big{align-self:flex-start;margin-top:12px;font-size:18px;padding:0 28px;min-height:52px}
+.burger{display:none}.burger[hidden]{display:none!important}
 .pill:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 
 main{flex:1}
@@ -72,7 +73,15 @@ main{flex:1}
 
 @media (max-width:900px){
   .top{padding:14px 16px;flex-wrap:wrap;position:static}
-  .top nav:has(.pill + .pill){width:100%;order:2;flex-wrap:wrap;overflow:visible}
+  .top{position:sticky;top:0;flex-wrap:nowrap}
+  .top nav.full{display:none}
+  .top.open nav.full{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:8px;padding:8px 16px 20px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(29,29,27,.08)}
+  .top.open nav.full .pill{justify-content:center;min-height:48px;font-size:16px}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:0 12px;border:1px solid var(--ink);border-radius:999px;background:var(--bg);cursor:pointer}
+  .burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+  .top.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .top.open .burger span:nth-child(2){opacity:0}
+  .top.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .top .pill{min-height:38px;padding:0 14px;font-size:14px}
   .panel,.panel.rust{grid-template-columns:minmax(0,1fr);padding:40px 20px 56px;gap:32px}
   .side{align-items:flex-start;flex-direction:row;justify-content:space-between;flex-wrap:wrap}
@@ -86,9 +95,12 @@ main{flex:1}
   .toast{width:130px;left:4%;top:auto;bottom:24px}
   .knife{width:190px;left:auto;right:3%;top:8px;bottom:auto}
 }
-@media (max-width:560px){
-  .gallery{grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){
+  .gallery{display:block;columns:2;column-gap:10px}
   .gallery .col{display:contents}
+  .gallery .item{break-inside:avoid;margin-bottom:10px}
+  .videos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .videos .feature{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 

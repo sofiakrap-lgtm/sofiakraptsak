@@ -88,7 +88,8 @@ def topbar(active=None, nav=True):
     c = ' on' if active == 'contacts' else ''
     return f'''<header class="top">
   <a class="me" href="index.html"><img src="img/profile.jpg" alt="" width="44" height="44"><span>Sofia Kraptsak</span></a>
-  <nav>{links}<a class="pill dark{c}" href="contacts.html">Contacts</a></nav>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false"{'' if nav else ' hidden'}><span></span><span></span><span></span></button>
+  <nav{' class="full"' if nav else ''}>{links}<a class="pill dark{c}" href="contacts.html">Contacts</a></nav>
 </header>
 '''
 

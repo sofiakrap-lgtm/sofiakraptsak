@@ -72,3 +72,10 @@
     vids.forEach(v => io.observe(v));
   }
 }
+
+(() => {
+  const top = document.querySelector('.top'), btn = top && top.querySelector('.burger');
+  if (!btn) return;
+  btn.addEventListener('click', () => { const o = top.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { top.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+})();
