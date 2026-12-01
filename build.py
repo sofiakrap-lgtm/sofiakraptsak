@@ -23,10 +23,8 @@ PAGES = {
         gallery='fintage', big='Built the audience first, then the store.'),
     'resella': dict(title='Co-founder and CEO', label='', sticker='resella', sw=130, top=0, p=[
         'I’m the co-founder and CEO, and I own the brand: visual identity, mascots, website and marketing.',
-        'Before any marketing, we interviewed around 150 flea market owners, sellers and customers. That’s where our messages come from.',
-        'I design the website and the marketing visuals in Figma, from social posts to sales materials.',
-        'The story I tell: at 11 I sold jewellery at a flea market. Now I’m building the checkout for the same flea markets.'],
-        big='Come see it at <a href="https://resella.fi">resella.fi</a>'),
+        'I design the website and the marketing visuals in Figma, from social posts to sales materials.'],
+        gallery='resella', big='Come see it at <a href="https://resella.fi">resella.fi</a>'),
     'ai-photo': dict(title='AI photo', label='', sticker='ai', sw=340, top=0, p=[
         'I create AI images for concepts, campaigns and social media.',
         'I adapt every image to the brand’s own style, so it fits next to real photos.',
