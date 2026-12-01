@@ -7,8 +7,8 @@ import hashlib
 VER = hashlib.md5((open(os.path.join(ROOT, 'style.css'), 'rb').read() + open(os.path.join(ROOT, 'main.js'), 'rb').read())).hexdigest()[:8]
 esc = html.escape
 
-NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('ai-photo', 'AI photo'),
-       ('ai-video', 'AI video'), ('photographing', 'Photographing'), ('campaigns-map', 'Campaigns map')]
+NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('photographing', 'Photographing'),
+       ('ai-photo', 'AI photo'), ('ai-video', 'AI video'), ('campaigns-map', 'Campaigns map')]
 
 STICK = {'fintage': (784, 201, 560, 0), 'resella': (900, 170, 420, 0), 'ai-photo': (895, 130, 334, 0), 'ai-video': (820, 120, 520, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
 
