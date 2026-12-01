@@ -96,7 +96,7 @@ main{flex:1}
 
 .contact a{text-decoration:none}.contact a:hover{text-decoration:underline}
 @media (min-width:901px){
-.panel.rust.contact{grid-template-columns:minmax(0,1312px)}
+.panel.rust.contact{grid-template-columns:minmax(0,912px) minmax(0,320px);gap:80px;align-items:center}
 .contact .labels{font-size:22px;margin-bottom:48px}
 .panel.rust:not(.contact) .txt{padding-top:48px}
 .bigline{padding:120px 64px 140px}
@@ -122,3 +122,6 @@ main{flex:1}
 .promo-txt h2{font-size:clamp(36px,4.4vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:0 0 20px}
 .promo-txt p{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.02em}
 @media (max-width:900px){.promo-row{grid-template-columns:minmax(0,1fr);gap:20px}.promo-txt h2{font-size:32px;margin-bottom:12px}.promo-txt p{font-size:18px}}
+
+.contact .dots{width:100%;height:auto}
+@media (max-width:900px){.contact .dots{width:60%;max-width:240px}}
