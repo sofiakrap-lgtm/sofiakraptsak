@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nordic Campaign Atlas</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -32,6 +34,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;paddi
 .u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
 header.top{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brandrow{display:flex;align-items:center;gap:12px}.me{display:block;flex:none;border-radius:50%;transition:transform .15s}.me:hover{transform:scale(1.06)}.me img{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover}
 .logo{font-weight:600;font-size:17px;letter-spacing:-.02em;text-decoration:none}
 nav.main{display:flex;gap:28px}
 nav.main a{text-decoration:none;color:var(--muted)}
@@ -246,7 +249,7 @@ nav.main a[aria-current=page]{color:var(--ink);text-decoration:underline;text-un
 <body>
 <a class="sr" href="#main" data-t="skip">Skip to content</a>
 <header class="top pad">
-  <a class="logo" href="#home">Nordic Campaign Atlas</a>
+  <div class="brandrow"><a class="me" href="https://sofiakraptsak.fi/" title="Back to sofiakraptsak.fi" aria-label="Back to sofiakraptsak.fi"><img src="../img/profile.jpg" alt="Sofia Kraptsak" width="40" height="40"></a><a class="logo" href="#home">Nordic Campaign Atlas</a></div>
   <div class="hright">
     <nav class="main t-nav" id="nav" aria-label="Main">
       <a href="#home" data-nav="home" data-t="nav.map">Map</a>
