@@ -36,8 +36,9 @@
         done = true;
         const k = z(), r = toast.getBoundingClientRect(), h = hero.getBoundingClientRect();
         const b = new Image(); b.src = 'img/butter.png'; b.alt = ''; b.className = 'butter';
-        const bw = r.width / k * .42;
-        b.style.cssText = `width:${bw}px;left:${(r.left - h.left) / k + r.width / k / 2 - bw / 2}px;top:${(r.top - h.top) / k + r.height / k * .28}px`;
+        const bw = toast.offsetWidth * .42;
+        const bh = bw * 487 / 500, tw = toast.offsetWidth, th = toast.offsetHeight;
+        b.style.cssText = `width:${bw}px;left:${toast.offsetLeft + tw * .493 - bw * .517}px;top:${toast.offsetTop + th * .513 - bh * .507}px`;
         hero.appendChild(b);
         text.textContent = 'Perfect. Snack time while you have a look around.';
         fetch(`${API}/hit/${KEY}`).catch(() => {});

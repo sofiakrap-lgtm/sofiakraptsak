@@ -92,6 +92,9 @@ main{flex:1}
   .videos{grid-template-columns:minmax(0,1fr);padding:16px}
   .bigline{padding:72px 16px}
   .hero{padding:64px 16px 150px;min-height:0}
+  .hero .sub{font-size:17px;margin-top:24px}
+  .hero .row .pill:nth-child(3){order:-1}
+  .hero .row .pill:nth-child(1){order:-2}
   .toast{width:130px;left:4%;top:auto;bottom:24px}
   .knife{width:190px;left:auto;right:3%;top:8px;bottom:auto}
 }
