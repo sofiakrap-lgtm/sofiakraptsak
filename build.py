@@ -10,7 +10,7 @@ esc = html.escape
 NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('ai-photo', 'AI photo'),
        ('ai-video', 'AI video'), ('photographing', 'Photographing'), ('campaigns-map', 'Campaigns map')]
 
-STICK = {'fintage': (784, 201, 560, 0), 'resella': (980, 110, 280, 0), 'ai-photo': (895, 130, 334, 0), 'ai-video': (895, 82, 334, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
+STICK = {'fintage': (784, 201, 560, 0), 'resella': (980, 110, 280, 0), 'ai-photo': (895, 130, 334, 0), 'ai-video': (820, 120, 520, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
 
 PAGES = {
     'fintage': dict(title='Founder, 2020 to 2024', label='Young Company of the Year 2021', sticker='fintage',
@@ -34,7 +34,7 @@ PAGES = {
         'Over the past year I’ve tried out different AI models for visual concepts. It started as a hobby.',
         'Now I know which model to use for which job, so the tokens go as far as possible and the result still looks good.'],
         gallery='ai', big='AI is a tool. The taste comes from me.'),
-    'ai-video': dict(title='AI video', label='', sticker='ai', sw=340, top=0, p=[
+    'ai-video': dict(title='AI video', label='', sticker='car', sw=340, top=0, p=[
         'I make short AI videos for ads, social media and campaign concepts.',
         'Each clip is styled to fit the brand, next to real photos and footage.',
         'Short, simple and made to stop the scroll.'],
