@@ -39,7 +39,7 @@
         const bw = r.width / k * .42;
         b.style.cssText = `width:${bw}px;left:${(r.left - h.left) / k + r.width / k / 2 - bw / 2}px;top:${(r.top - h.top) / k + r.height / k * .28}px`;
         hero.appendChild(b);
-        text.textContent = 'Perfect. Snack time, then have a look around.';
+        text.textContent = 'Perfect. Snack time while you have a look around.';
         fetch(`${API}/hit/${KEY}`).catch(() => {});
       }
       dx = 0; dy = 0; knife.style.transition = 'translate .4s'; place();
