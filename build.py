@@ -77,7 +77,6 @@ def head(title):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={VER}">
-<script>(function(){{var d=document.documentElement;function f(){{var w=d.clientWidth||innerWidth;d.style.setProperty('--z',w>900?w/1440:1)}}f();addEventListener('resize',f)}})()</script>
 </head>
 <body>
 '''
@@ -96,7 +95,7 @@ def topbar(active=None, nav=True):
 '''
 
 
-FOOT = f'''<footer class="foot"><span>© 2026 Sofia Kraptsak</span><span>Instagram · LinkedIn</span></footer>
+FOOT = f'''<footer class="foot"><span>© 2026 Sofia Kraptsak</span><span><a href="mailto:sofia.krap@gmail.com">sofia.krap@gmail.com</a> · <a href="tel:+358503233075">050 323 3075</a></span></footer>
 <script src="main.js?v={VER}"></script>
 </body>
 </html>
@@ -143,7 +142,7 @@ def contacts(d):
     body = f'''<main>
 <section class="panel rust contact">
   <div class="txt"><div class="labels"><span>Contacts</span><span>{esc(d["label"])}</span></div>
-  <p>{esc(d["p"][0])}</p><p>Email: <a href="mailto:info@resella.fi">info@resella.fi</a></p><p>{esc(d["p"][1])}</p></div>
+  <p>{esc(d["p"][0])}</p><p>Email: <a href="mailto:sofia.krap@gmail.com">sofia.krap@gmail.com</a></p><p>Phone: <a href="tel:+358503233075">050 323 3075</a></p></div>
 </section>
 <section class="bigline"><p>{d["big"]}</p></section>
 </main>

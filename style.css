@@ -112,3 +112,5 @@ main{flex:1}
 .vwrap:hover .sound{bottom:62px}
 @media (hover:none){.bar{display:none}}
 @media (min-width:901px){.gallery,.videos{padding-top:96px}}
+
+.foot a{color:inherit;text-decoration:none}.foot a:hover{text-decoration:underline}
