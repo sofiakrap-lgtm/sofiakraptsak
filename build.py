@@ -53,7 +53,7 @@ PAGES = {
     'contacts': dict(title='Contacts', label='Helsinki', sticker=None, p=[
         'Looking for someone to help with marketing, content or events?',
         'Or send me a message on Instagram or LinkedIn.'],
-        button=('info@resella.fi', 'mailto:info@resella.fi'), big='Let’s make something.'),
+        button=('info@resella.fi', 'mailto:info@resella.fi'), big='Contacts'),
 }
 
 ABOUT = dict(label=('Aalto → Resella', 'Instagram'), p=[
@@ -145,7 +145,7 @@ def contacts(d):
     body = f'''<main>
 <section class="panel rust contact">
   <div class="txt">
-  <p>{esc(d["p"][0])}</p><p>Email: <a href="mailto:sofia.krap@gmail.com">sofia.krap@gmail.com</a></p><p>Phone: <a href="tel:+358503233075">050 323 3075</a></p></div>
+  <p>Email: <a href="mailto:sofia.krap@gmail.com">sofia.krap@gmail.com</a></p><p>Phone: <a href="tel:+358503233075">050 323 3075</a></p></div>
   <img class="dots" src="img/s/disco-dots.png" width="900" height="909" alt="">
 </section>
 <section class="bigline"><p>{d["big"]}</p></section>
