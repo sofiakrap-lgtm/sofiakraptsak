@@ -203,7 +203,7 @@ def home():
     pills = ''.join(f'<a class="pill dark" href="{k}.html">{esc(n)}</a>' for k, n in NAV)
     body = f'''<main class="home">
 <section class="hero">
-  <h1>stuff i made</h1>
+  <h1>visual<br class="mbr"> stuff<br class="dbr"> i made</h1>
   <div class="row">{pills}</div>
   <p class="sub" id="toastText">Butter the toast for a snack. Drag the knife onto it.</p>
   <img class="toast" id="toast" src="img/toast.png" alt="Toast" draggable="false">

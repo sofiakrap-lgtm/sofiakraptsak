@@ -14,11 +14,19 @@
     const z = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
 
     const place = () => { knife.style.translate = `${dx}px ${dy}px`; };
+    const butterPoint = () => {
+      const a = knife.getBoundingClientRect(), w = knife.offsetWidth, h = knife.offsetHeight;
+      const m = new DOMMatrix(getComputedStyle(knife).transform);
+      const sc = Math.hypot(m.a, m.b) || 1, c = m.a / sc, s = m.b / sc;
+      const k = a.width / (w * Math.abs(c) + h * Math.abs(s)) || 1;
+      const off = -0.35 * w * sc * k; // butter end of the knife, 35% left of its centre
+      return [a.left + a.width / 2 + off * c, a.top + a.height / 2 + off * s];
+    };
     const overlap = () => {
-      const a = knife.getBoundingClientRect(), b = toast.getBoundingClientRect();
-      const ax = a.left + a.width * 0.25, ay = a.top + a.height / 2; // butter end of the knife
+      const [ax, ay] = butterPoint(), b = toast.getBoundingClientRect();
       return ax > b.left && ax < b.right && ay > b.top && ay < b.bottom;
     };
+    window.__butterPoint = butterPoint;
 
     knife.addEventListener('pointerdown', e => {
       dragging = true; knife.setPointerCapture(e.pointerId);
