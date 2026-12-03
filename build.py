@@ -29,6 +29,7 @@ PAGES = {
         'I create AI images for concepts, campaigns and social media.',
         'I adapt every image to the brand’s own style, so it fits next to real photos.',
         'It lets me test a campaign idea visually before anything is shot.',
+        'Generated images help me come up with ideas, but the heart of the content is still made by people.',
         'Over the past year I’ve tried out different AI models for visual concepts. It started as a hobby.',
         'Now I know which model to use for which job, so I use tokens effectively.'],
         gallery='ai', big='AI is a tool. The taste comes from me.'),
