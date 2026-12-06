@@ -163,7 +163,7 @@ def page(key, d):
     if d.get('button'):
         t, u = d['button']
         btn = f'<a class="pill dark big" href="{u}">{esc(t)}</a>'
-    paras = ''.join(f'<p>{esc(x)}</p>' for x in d['p'])
+    paras = '<p>' + esc(' '.join(x.strip() for x in d['p'])) + '</p>'
     body = f'''<main>
 <section class="panel" style="--tw:{TW.get(key, 560)}px;--minh:{minh}px">
   <div class="txt"><h1>{esc(d["title"])}</h1>{paras}{btn}</div>
@@ -185,7 +185,7 @@ def page(key, d):
 
 
 def about():
-    paras = ''.join(f'<p>{esc(x)}</p>' for x in ABOUT['p'])
+    paras = '<p>' + esc(' '.join(x.strip() for x in ABOUT['p'])) + '</p>'
     l1, l2 = ABOUT['label']
     body = f'''<main>
 <section class="panel rust">
