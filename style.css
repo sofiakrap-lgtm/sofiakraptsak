@@ -43,7 +43,7 @@ main{flex:1}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:24px}
 .label{font-size:17px;font-weight:600}
 .sticker{height:auto}
-@media (min-width:901px){.panel{position:relative;padding-top:96px}.sticker{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r))}.side{min-height:100%}}
+@media (min-width:901px){.panel{position:relative;padding-top:96px}.sticker{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r))}.side{min-height:100%}.panel{min-height:var(--minh,0)}}
 
 /* about */
 .panel.rust{background:var(--rust);color:var(--beige);max-width:none;grid-template-columns:minmax(0,538px) minmax(0,694px);justify-content:center;gap:80px;align-items:start;padding:72px 64px 96px}

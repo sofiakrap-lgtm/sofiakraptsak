@@ -26,15 +26,10 @@ PAGES = {
         'I design the website and the marketing visuals in Figma, from social posts to sales materials.'],
         gallery='resella', big='Come see it at <a href="https://resella.fi">resella.fi</a>'),
     'ai-photo': dict(title='AI photo', label='', sticker='ai', sw=340, top=0, p=[
-        'I use AI images for quick ideas and concepts, before anything is shot.',
-        'It’s a fast way to test a campaign idea and show it to others.',
-        'But AI never replaces real creative work. The heart of a brand is always made by people: photos, design and real moments.',
-        'Over the past year I’ve tried out different AI models. It started as a hobby.',
-        'Now I know which model to use for which job, so I use tokens effectively.'],
+        'I use AI images for quick ideas and concepts, to test a campaign before anything is shot. It never replaces real creative work: the heart of a brand is always made by people.'],
         gallery='ai', big='AI is a tool. The taste comes from me.'),
     'ai-video': dict(title='AI video', label='', sticker='car', sw=340, top=0, p=[
-        'I make short AI videos for ads, social media and campaign concepts.',
-        'They’re a fast way to try out an idea. The core of the brand is still made by people.'],
+        'I make short AI videos to try out ideas for ads and campaigns fast. The core of the brand is still made by people.'],
         videos=4, big='Moving pictures, made with AI.'),
     'campaigns-map': dict(title='Browse Nordic branding campaigns, all in one place', label='', sticker='map', sw=280, top=20, p=[
         'Nordic Campaign Atlas is a map of Nordic brand campaigns and the people who made them.',
@@ -156,9 +151,11 @@ def page(key, d):
     if key == 'contacts':
         return contacts(d)
     s = ''
+    minh = 0
     if d.get('sticker'):
         p, w, h = A['stickers'][d['sticker']]
         x, y, sw, rot = STICK[key]
+        minh = round(y + sw * h / w + 40)
         s = f'<img class="sticker" src="img/{p}" width="{w}" height="{h}" alt="" style="--x:{x}px;--y:{y}px;--w:{sw}px;--r:{rot}deg">'
     label = f'<span class="label">{esc(d["label"])}</span>' if d.get('label') else ''
     btn = ''
@@ -167,7 +164,7 @@ def page(key, d):
         btn = f'<a class="pill dark big" href="{u}">{esc(t)}</a>'
     paras = ''.join(f'<p>{esc(x)}</p>' for x in d['p'])
     body = f'''<main>
-<section class="panel" style="--tw:{TW.get(key, 560)}px">
+<section class="panel" style="--tw:{TW.get(key, 560)}px;--minh:{minh}px">
   <div class="txt"><h1>{esc(d["title"])}</h1>{paras}{btn}</div>
   <div class="side">{label}{s}</div>
 </section>
