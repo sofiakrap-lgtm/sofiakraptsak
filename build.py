@@ -10,7 +10,8 @@ esc = html.escape
 NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('photographing', 'Photographing'),
        ('ai-photo', 'AI photo'), ('ai-video', 'AI video'), ('campaigns-map', 'Campaigns map')]
 
-STICK = {'fintage': (784, 201, 560, 0), 'resella': (900, 170, 420, 0), 'ai-photo': (895, 130, 334, 0), 'ai-video': (820, 120, 520, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
+MOBW = {'fintage': 144, 'resella': 286, 'photographing': 144, 'ai-photo': 79, 'campaigns-map': 89}
+STICK = {'fintage': (784, 201, 560, 0), 'resella': (958, 163, 420, 0), 'ai-photo': (895, 130, 334, 0), 'ai-video': (820, 120, 520, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
 
 PAGES = {
     'fintage': dict(title='Founder, 2020 to 2024', label='Young Company of the Year 2021', sticker='fintage',
@@ -152,8 +153,9 @@ def page(key, d):
     if d.get('sticker'):
         p, w, h = A['stickers'][d['sticker']]
         x, y, sw, rot = STICK[key]
+        mw = f';--mw:{MOBW[key]}px' if key in MOBW else ''
         minh = round(y + sw * h / w + 40)
-        s = f'<img class="sticker" src="img/{p}" width="{w}" height="{h}" alt="" style="--x:{x}px;--y:{y}px;--w:{sw}px;--r:{rot}deg">'
+        s = f'<img class="sticker" src="img/{p}" width="{w}" height="{h}" alt="" style="--x:{x}px;--y:{y}px;--w:{sw}px;--r:{rot}deg{mw}">'
     label = f'<span class="label">{esc(d["label"])}</span>' if d.get('label') else ''
     btn = ''
     if d.get('button'):

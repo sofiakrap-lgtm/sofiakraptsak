@@ -85,7 +85,7 @@ main{flex:1}
   .top .pill{min-height:38px;padding:0 14px;font-size:14px}
   .panel,.panel.rust{grid-template-columns:minmax(0,1fr);padding:40px 20px 56px;gap:32px}
   .side{align-items:flex-start;flex-direction:row;justify-content:space-between;flex-wrap:wrap}
-  .sticker{width:auto!important;max-width:33vw;max-height:132px;margin-top:0!important}
+  .sticker{width:var(--mw,auto)!important;max-width:var(--mw,33vw);max-height:132px;margin-top:0!important}
   .txt p{font-size:19px}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 16px;gap:10px}
   .gallery .col{gap:10px}
@@ -144,7 +144,7 @@ main{flex:1}
 @media (max-width:900px){.promo-row{grid-template-columns:minmax(0,1fr);gap:20px}.promo-txt h2{font-size:32px;margin-bottom:12px}.promo-txt p{font-size:18px}}
 
 .contact .dots{width:100%;height:auto}
-@media (max-width:900px){.contact .dots{width:36%;max-width:144px}}
+@media (max-width:900px){.contact .dots{width:89px;max-width:89px}}
 
 .contact .txt h1{color:var(--beige)}
 
