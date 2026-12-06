@@ -47,7 +47,7 @@ PAGES = {
 
 ABOUT = dict(label=('Aalto → Resella', 'Instagram'), p=[
     'Hi! I’m Sofia, 21. I’ve been doing marketing since I was 14.',
-    'It started with my own Instagram blog about vintage clothes, that grew to 4,000 followers in its first year. When I opened my vintage store Fintage at 14, the audience was already there, so I never had to pay for marketing.',
+    'It started with my own Instagram blog about vintage clothes, that grew to 4k followers in its first year. When I opened my vintage store Fintage at 14, the audience was already there, so I never had to pay for marketing.',
     'With Fintage I did it all myself: the logo, the online store, the photos, the socials and the launch of our store in Helsinki. We were named Young Company of the Year 2021 (4H Foundation).',
     'Now I run the brand and marketing of my startup Resella: visual identity, mascots, website and content. I shoot on film, design in Figma and create AI visuals when a campaign needs more.',
     'What I’ve learned: people don’t follow brands, they follow stories. My job is to find the story and tell it simply.'],
