@@ -8,9 +8,9 @@ VER = hashlib.md5((open(os.path.join(ROOT, 'style.css'), 'rb').read() + open(os.
 esc = html.escape
 
 NAV = [('fintage', 'Fintage Store'), ('resella', 'Resella'), ('photographing', 'Photographing'),
-       ('ai-photo', 'AI photo'), ('campaigns-map', 'Campaigns map')]
+       ('ai-photo', 'AI photo'), ('ai-video', 'AI video'), ('campaigns-map', 'Campaigns map')]
 
-STICK = {'fintage': (784, 201, 560, 0), 'resella': (900, 170, 420, 0), 'ai-photo': (895, 130, 334, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
+STICK = {'fintage': (784, 201, 560, 0), 'resella': (900, 170, 420, 0), 'ai-photo': (895, 130, 334, 0), 'ai-video': (820, 120, 520, 0), 'campaigns-map': (917, 170, 272, 0), 'photographing': (961, 151, 240, 0)}
 
 PAGES = {
     'fintage': dict(title='Founder, 2020 to 2024', label='Young Company of the Year 2021', sticker='fintage',
@@ -33,6 +33,10 @@ PAGES = {
         'Over the past year I’ve tried out different AI models for visual concepts. It started as a hobby.',
         'Now I know which model to use for which job, so I use tokens effectively.'],
         gallery='ai', big='AI is a tool. The taste comes from me.'),
+    'ai-video': dict(title='AI video', label='', sticker='car', sw=340, top=0, p=[
+        'I make short AI videos for ads, social media and campaign concepts.',
+        'Each clip is styled to fit the brand, next to real photos and footage.'],
+        videos=4, big='Moving pictures, made with AI.'),
     'campaigns-map': dict(title='Browse Nordic branding campaigns, all in one place', label='', sticker='map', sw=280, top=20, p=[
         'Nordic Campaign Atlas is a map of Nordic brand campaigns and the people who made them.',
         'I started it out of my own interest. Together the campaigns draw the big picture of what branding looks like here in the Nordics, and who the makers are.',
