@@ -26,7 +26,7 @@ PAGES = {
         'I design the website and the marketing visuals in Figma, from social posts to sales materials.'],
         gallery='resella', big='Come see it at <a href="https://resella.fi">resella.fi</a>'),
     'ai-photo': dict(title='AI photo', label='', sticker='ai', sw=340, top=0, p=[
-        'I use AI images for quick ideas and concepts, to test a campaign before anything is shot. It never replaces real creative work: the heart of a brand is always made by people.'],
+        'I use AI images for quick ideas and concepts, to test a campaign. It never replaces real creative work: the heart of a brand is always made by people.'],
         gallery='ai', big='AI is a tool. The taste comes from me.'),
     'ai-video': dict(title='AI video', label='', sticker='car', sw=340, top=0, p=[
         'I make short AI videos to try out ideas for ads and campaigns fast. The core of the brand is still made by people.'],
