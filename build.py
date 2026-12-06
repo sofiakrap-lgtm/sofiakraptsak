@@ -26,16 +26,15 @@ PAGES = {
         'I design the website and the marketing visuals in Figma, from social posts to sales materials.'],
         gallery='resella', big='Come see it at <a href="https://resella.fi">resella.fi</a>'),
     'ai-photo': dict(title='AI photo', label='', sticker='ai', sw=340, top=0, p=[
-        'I create AI images for concepts, campaigns and social media.',
-        'I adapt every image to the brand’s own style, so it fits next to real photos.',
-        'It lets me test a campaign idea visually before anything is shot.',
-        'Generated images help me come up with ideas, but the heart of the content is still made by people.',
-        'Over the past year I’ve tried out different AI models for visual concepts. It started as a hobby.',
+        'I use AI images for quick ideas and concepts, before anything is shot.',
+        'It’s a fast way to test a campaign idea and show it to others.',
+        'But AI never replaces real creative work. The heart of a brand is always made by people: photos, design and real moments.',
+        'Over the past year I’ve tried out different AI models. It started as a hobby.',
         'Now I know which model to use for which job, so I use tokens effectively.'],
         gallery='ai', big='AI is a tool. The taste comes from me.'),
     'ai-video': dict(title='AI video', label='', sticker='car', sw=340, top=0, p=[
         'I make short AI videos for ads, social media and campaign concepts.',
-        'Each clip is styled to fit the brand, next to real photos and footage.'],
+        'They’re a fast way to try out an idea. The core of the brand is still made by people.'],
         videos=4, big='Moving pictures, made with AI.'),
     'campaigns-map': dict(title='Browse Nordic branding campaigns, all in one place', label='', sticker='map', sw=280, top=20, p=[
         'Nordic Campaign Atlas is a map of Nordic brand campaigns and the people who made them.',
