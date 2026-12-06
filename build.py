@@ -40,6 +40,7 @@ PAGES = {
     'photographing': dict(title='Film photography', label='', sticker='film', sw=300, top=0, p=[
         'I’ve shot film for almost ten years, and my film camera is always ready to go.',
         'I’ve tested different film stocks and know which look fits which mood.',
+        'Film is a great way to make the feeling of an event tangible.',
         'For a brand, that means event photos and content that feel real, not staged.'],
         gallery='film', big='Shot on film.'),
     'contacts': dict(title='Contacts', label='Helsinki', sticker=None, p=[
